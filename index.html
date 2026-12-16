@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data: blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
-<title>信号レビュー 0.3.1｜複数の信号機と矢印の写り欠け</title>
+<title>信号レビュー 0.3.2｜複数の信号機と矢印の写り欠け</title>
 <style>
 :root{--ink:#15293a;--sub:#53677a;--muted:#748597;--line:#dbe3e9;--sea:#006a60;--ice:#e5f7f2;--bg:#f2f5f7;--white:#fff;--nav:#122838;--red:#c63237;--yellow:#925600;--green:#007768;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;letter-spacing:.015em}
@@ -154,6 +154,77 @@ canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;
 #pairProgress{color:#4d6370;font-size:12px}.pairAction,#pairCsv{margin-top:11px}
 #pairLines{grid-template-columns:1.35fr 1fr 1fr 1.3fr}
 @media(max-width:580px){#pairCases button{font-size:12px;padding:6px 5px}#pairReadout{font-size:12px;gap:5px 12px}#pairReadout b{width:100%}}
+#languages{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;border:1px solid #d5e2e6;background:#edf3f5}
+#languages button{background:transparent;min-height:30px;padding:5px 11px;font-size:13px;font-weight:650;color:#405865;border:0;box-shadow:none;border-radius:7px;letter-spacing:0;line-height:1.3}
+#languages button:hover{background:white}
+#languages button[aria-pressed=true]{background:#096d60;color:white;box-shadow:0 1px 3px #16364622}
+#languages button:focus-visible{outline:3px solid #4998d9;outline-offset:2px}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .name{letter-spacing:0}
+html[lang=en] .readout .direction strong{font-size:14px;letter-spacing:0;line-height:1.2;min-height:1.2em;white-space:normal}
+html[lang=en] .readout .direction{min-width:0}
+html[lang=en] .readout .summary{font-size:12px;line-height:1.35}
+html[lang=en] .tag,html[lang=en] .ribbon span{line-height:1.35}
+html[lang=en] .experiments header,html[lang=en] .street header,html[lang=en] .glass header,html[lang=en] .readout header,html[lang=en] .history header,html[lang=en] .strip .between{flex-wrap:wrap;gap:6px}
+html[lang=en] .experiments h2,html[lang=en] .street h2,html[lang=en] .glass h2,html[lang=en] .history h2{line-height:1.25}
+html[lang=en] #pairCases button,html[lang=en] #cases button,html[lang=en] #routeList button,html[lang=en] #weatherList button{height:auto;white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+html[lang=en] #routeList button b,html[lang=en] #weatherList button b,html[lang=en] #weatherList button small,html[lang=en] #routeList button small{white-space:normal;line-height:1.27}
+html[lang=en] #refView span{font-size:10px}
+html[lang=en] .benchLines>*{overflow-wrap:anywhere}
+html[lang=en] .readout .between{flex-wrap:wrap}
+html[lang=en] .twins>b{flex-wrap:wrap;row-gap:0}
+html[lang=en] #caseInfo{flex-wrap:wrap}
+html[lang=en] .ribbon{flex-wrap:wrap;max-width:95%}
+html[lang=en] .readout .direction span{font-size:12px}
+html[lang=en] .actions button{white-space:normal}
+@media(max-width:820px){
+.heading .off{display:none}
+html[lang=en] .readout{grid-template-columns:minmax(82px,1fr) minmax(0,2.25fr)}
+html[lang=en] .readout .direction strong{font-size:13px}
+html[lang=en] .colorName{font-size:19px}
+html[lang=en] .readout .lamp{padding-right:7px}
+html[lang=en] #srcName{line-height:1.3;white-space:normal}
+}
+@media(max-width:580px){
+#languages{padding:2px;gap:1px}
+#languages button{font-size:11px;padding:5px 7px}
+.heading .brand{gap:6px}
+.heading .logo{width:32px;height:26px}
+.heading h1{font-size:15px;letter-spacing:0}
+html[lang=en] .source .actions{gap:4px;display:flex;flex-wrap:wrap}
+html[lang=en] .source .actions button{font-size:11px;min-height:35px;padding:5px 7px;flex:1 1 auto}
+html[lang=en] .readout{gap:10px}
+html[lang=en] .readout .direction strong{font-size:12px}
+html[lang=en] .readout .direction span{font-size:11px}
+html[lang=en] .readout .colorName{font-size:16px}
+html[lang=en] .readout .cap{font-size:11px}
+html[lang=en] .directionBox .between{column-gap:6px}
+html[lang=en] #latency b{font-size:15px}
+html[lang=en] .ribbon span,html[lang=en] #refView span{font-size:9px;padding:3px 4px}
+html[lang=en] .history .between{align-items:flex-start}
+html[lang=en] .benchLines{font-size:11px;line-height:1.35}
+html[lang=en] #benchLines{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[lang=en] #pairCases button{font-size:12px}
+html[lang=en] #caseSource{white-space:normal}
+html[lang=en] #hint{font-size:10px}
+}
+@media(max-width:380px){
+.heading .logo{display:none}
+#languages button{padding:4px 5px}
+html[lang=en] .readout{grid-template-columns:1fr;gap:8px}
+html[lang=en] .readout .lamp{flex-direction:row;justify-content:flex-start;border:none;text-align:left;padding:0}
+html[lang=en] #latency{margin-left:auto;align-items:end}
+html[lang=en] .readout .direction strong{font-size:12px}
+html[lang=en] .source .actions button svg{display:none}
+}
+.heading{position:sticky;top:0;z-index:20}
+html{scroll-padding-top:84px}
+html[lang=en] .direction{line-height:1.3;text-align:center}
+html[lang=en] .direction strong{text-align:center}
+html[lang=en] .safety b{margin-right:.4em}
+@media(max-width:820px){html{scroll-padding-top:72px}}
+@media(max-width:580px){html{scroll-padding-top:64px}}
+@media(max-height:475px){.heading{position:relative}html{scroll-padding-top:0}}
+
 </style></head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -169,8 +240,8 @@ canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;
  </defs>
 </svg>
 <header class="heading"><div class="frame between">
- <div class="brand"><svg class="logo" viewBox="0 0 54 34" aria-hidden="true"><rect x="0" y="3" width="54" height="28" rx="10" fill="#142e3e"/><circle cx="12" cy="17" r="5.3" fill="#48d6ac"/><circle cx="27" cy="17" r="5.3" fill="#ffd064"/><circle cx="42" cy="17" r="5.3" fill="#ff756e"/></svg><div><h1>信号レビュー</h1><div class="meta">SIGNAL REVIEW &nbsp; / &nbsp; 0.3.1</div></div></div>
- <div class="flex"><span class="off">端末内処理</span><button id="help" class="small">使い方</button></div>
+ <div class="brand"><svg class="logo" viewBox="0 0 54 34" aria-hidden="true"><rect x="0" y="3" width="54" height="28" rx="10" fill="#142e3e"/><circle cx="12" cy="17" r="5.3" fill="#48d6ac"/><circle cx="27" cy="17" r="5.3" fill="#ffd064"/><circle cx="42" cy="17" r="5.3" fill="#ff756e"/></svg><div><h1>信号レビュー</h1><div class="meta">SIGNAL REVIEW &nbsp; / &nbsp; 0.3.2</div></div></div>
+ <div class="flex"><span class="off">端末内処理</span><div id="languages" role="group" aria-label="日本語 / English"><button type="button" lang="ja" data-lang="ja" aria-pressed="true">日本語</button><button type="button" lang="en" data-lang="en" aria-pressed="false">English</button></div><button id="help" class="small">使い方</button></div>
 </div></header>
 <main class="frame">
  <div class="flex safety"><svg class="ic"><use href="#warning"/></svg><span><b>録画・室内テスト専用</b>　運転中は使用しないでください。自車線の特定や発進の判断はできません。</span></div>
@@ -227,7 +298,7 @@ canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;
  <div class="twins" id="comparison">
   <span class="lineLabel" id="checkTime">再生位置</span><small>左折</small><small>直進</small><small>右折</small>
   <b>旧版 <span>v0.2</span></b><span id="prevL"></span><span id="prevS"></span><span id="prevR"></span>
-  <b>改善版 <span>v0.3.1</span></b><strong id="newL"></strong><strong id="newS"></strong><strong id="newR"></strong>
+  <b>改善版 <span>v0.3.2</span></b><strong id="newL"></strong><strong id="newS"></strong><strong id="newR"></strong>
  </div>
  <p class="why" id="difference"></p>
  <label class="cautious"><input type="checkbox" id="guardOff"><span><b>消えた矢印の判定をさらに保留する</b><small>オンにすると、同じ丸灯が続く間は、直前まで点灯していた矢印が見えなくなっても赤・黄を補いません。本当に消灯した場合も「不明」が続きます。</small></span></label>
@@ -270,7 +341,7 @@ canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;
   <li>室内カメラは許可したときだけ起動します。録画は任意、無音で最大約60秒。終了時や画面を離れたときはカメラを停止します。実際の車速や停車の検知は行いません。</li>
   <li>映像は端末内で処理します。入力切替で履歴が消えるため、必要な判定結果は先にCSVに保存してください。録画ファイルは「動画を保存」でダウンロードできます。</li>
  </ol><div class="line"><h3>開発者向け · OpenLendaとの比較</h3><p style="margin:7px 0 10px">以前の開発キットに対応する同じ動画の解析JSONを選択し、対象を手で囲みます。HTML単体ではAIモデルを実行しません。</p><div class="flex wrap"><button id="import" disabled>解析JSONを開く</button><button id="unload" hidden>簡易判定に戻す</button><input type="file" id="json" accept=".json" hidden><span class="sub" id="modelLabel">先に動画を開いてください。</span></div></div></details>
- <footer class="end between"><span>映像は端末内で処理</span><span class="meta">SIGNAL REVIEW &nbsp; V0.3.1</span></footer>
+ <footer class="end between"><span>映像は端末内で処理</span><span class="meta">SIGNAL REVIEW &nbsp; V0.3.2</span></footer>
 </main>
 <dialog class="dialog" id="how"><h2>色と矢印を見比べる</h2><ol>
 <li><b>合成映像で試す</b><br>「再生」で灯器が移動します。「赤＋左」では左折に青矢印、直進に赤と表示されるか確認します。下段に遮りがある場面では見えない方向を不明にします。</li>
@@ -286,6 +357,509 @@ canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;
 <div id="toast" role="status" class="toast" hidden></div>
 <script>
 'use strict';
+// UI strings are independent of the vision pipeline. Store the original label
+// with its node so changing language never requires replaying the clip.
+const english=Object.freeze({
+ "信号レビュー 0.3.2｜複数の信号機と矢印の写り欠け": "Signal Review 0.3.2 | Multiple signals and missing arrows",
+ "信号レビュー": "Signal Review",
+ "端末内処理": "On-device",
+ "使い方": "Help",
+ "録画・室内テスト専用": "Recorded footage and indoor tests only.",
+ "運転中は使用しないでください。自車線の特定や発進の判断はできません。": "Do not use while driving. This demo cannot identify your lane’s signal or tell you when to move.",
+ "合成サンプル": "Simulated sample",
+ "交差点の信号を確認": "Review a traffic light",
+ "サンプル": "Samples",
+ "室内カメラ": "Indoor camera",
+ "映像を開く": "Open media",
+ "直近の室内録画は一時保存です。次の録画やページを閉じる前に保存してください。": "This recording is temporary. Save it before recording again or closing the page.",
+ "動画を保存": "Save video",
+ "プレビュー": "Preview",
+ "確認する映像。ドラッグで信号機の範囲を指定": "Video preview. Drag a box around one traffic light.",
+ "合成映像": "Simulation",
+ "自動検出": "Auto detect",
+ "比較用の元映像": "Original footage for comparison",
+ "元映像・判定外": "Reference only",
+ "読み込み中": "Loading",
+ "サンプルに戻る": "Back to samples",
+ "映像待ち": "Waiting for video",
+ "録画": "Record",
+ "カメラ終了": "Stop camera",
+ "再生": "Play",
+ "0.2秒戻す": "Back 0.2 seconds",
+ "再生位置": "Playback position",
+ "0.2秒進む": "Forward 0.2 seconds",
+ "元映像も表示": "Show reference",
+ "3.35秒で比較": "Play to 3.35 s",
+ "ドラッグで信号機を一つ囲む": "Drag around one signal",
+ "自動に戻す": "Reset to auto",
+ "画像保存": "Save frame",
+ "認識結果": "Detection results",
+ "信号の推定": "Signal estimate",
+ "静止画": "Still image",
+ "丸い灯火": "Main light",
+ "不明": "Unknown",
+ "照合幅": "Time span",
+ "方向別の表示": "By direction",
+ "左折": "Left",
+ "直進": "Straight",
+ "右折": "Right",
+ "目視結果を記録": "Check against the video",
+ "一致": "Match",
+ "相違": "Mismatch",
+ "見えない": "Can’t tell",
+ "手前と奥の信号を取り違えるとき": "Which signal did the camera read?",
+ "合成映像 · 各6秒": "Simulated · 6 s each",
+ "手前は赤と左・直進矢印、奥は赤と右矢印です。手前の信号を確認したい場面で、奥の右矢印だけが表示されるかを比べます。": "The nearer signal shows red with green left and straight arrows. The farther one shows red with a green right arrow. Watch what happens to the right-turn reading when the nearer signal is hidden.",
+ "右折方向の表示": "Right turn",
+ "2つの灯器を検出した後に1つだけ見えるとき、残った信号を自動で選ばず「不明」にします。最初から1つしか検出できない場合は取り違えが残ります。自車線の特定はできません。": "When two signals become one, the revised detector withholds the reading. It can still pick the wrong signal if only one was visible from the start. It cannot tell which signal applies to your lane.",
+ "3場面を自動計測": "Run all 3 tests",
+ "2秒以上4秒未満の30コマのうち、奥の右矢印を表示したコマ数です。各場面の先頭から15コマ／秒で計測します。": "Counts show how many frames displayed the farther signal’s right arrow. Each test runs at 15 frames per second. We score the 30 frames from 2.00 s up to, but excluding, 4.00 s.",
+ "「不明」は灯器を選べなかった状態です。手前を正しく選べた数には含めません。時間を移動すると、それまでの検出履歴はリセットされます。": "“Unknown” means the detector withheld its reading. It does not count as choosing the nearer signal. Seeking resets detection history.",
+ "全270コマのCSVを保存": "Save all 270 frames as CSV",
+ "1台のカメラで判定を比べる": "One camera, two versions",
+ "同じ映像 · 旧版と比較": "Same frames · side by side",
+ "場面を選ぶと、違いを見やすい時刻で一時停止します。再生ボタンで続きを確認できます。": "Pick a scene. Playback pauses at a key moment. Press Play to continue.",
+ "旧版": "Earlier",
+ "改善版": "Current",
+ "消えた矢印の判定をさらに保留する": "Keep missing arrows marked as unknown",
+ "オンにすると、同じ丸灯が続く間は、直前まで点灯していた矢印が見えなくなっても赤・黄を補いません。本当に消灯した場合も「不明」が続きます。": "If an arrow disappears while the main light stays the same color, this option withholds red or yellow for that direction. The reading remains unknown even when the arrow has actually switched off.",
+ "4場面を自動計測する": "Measure all 4 scenes",
+ "合成映像を1秒あたり15コマで作り、直進の表示を旧版・標準・追加保留の3通りで調べます。全360コマをこの端末で処理します。設定や判定履歴は変わりません。": "Compare the straight-ahead reading in the earlier version, the current default and extended hold. This test processes 360 simulated frames at 15 fps on this device. Your settings and history stay intact.",
+ "計測開始": "Run test",
+ "写り欠けの行は、欠落中に直進を誤って「赤」と表示したコマ数と、その間の「不明」のコマ数です。西日と消灯の行は、切り替えから最初の正しい直進表示までの映像上の秒数です。「未表示」は6秒の映像の終わりまでに表示できなかったことを示します。": "The two dropout rows count false red readings and unknowns while a lit arrow is invisible. The glare and switch-off rows measure video time to the first correct reading after the change. “No result” means the reading never appeared during the six-second clip.",
+ "同じ合成映像の連続したコマを使った比較です。実車での精度や端末の処理速度は測れません。": "These frames come from the same simulated clips. The results cannot establish real-world accuracy or device speed.",
+ "全コマのCSVを保存": "Save all frames as CSV",
+ "交差点に近づくデモ": "Approaching an intersection",
+ "道路の特徴 ↗": "Road layout ↗",
+ "東京都の事故多発交差点の道路の特徴を参考にした模式図です。灯器・点灯順・時間帯・速度は仮設定で、実際の交差点や事故を正確に再現した映像ではありません。": "These simulations borrow road features from Tokyo intersections with frequent crashes. Signal positions, sequences, time of day and speed are illustrative. The scenes do not reconstruct actual crashes.",
+ "フロントガラス越しの見え方": "Through the windshield",
+ "同じ架空の交差点を使います。最初は赤と左矢印、3秒後に直進矢印が加わります。条件を選ぶと再生します。右下の小窓は比較用の元映像です。": "Each scene starts with red and a green left arrow. A straight arrow lights up at 3 s. Choose a condition to play the same simulated intersection. The inset shows the original view.",
+ "水滴や光などを画像処理で模擬します。気温・湿度・照度の実測値や実機の性能は示しません。": "Water and light effects are simulated. They do not measure weather conditions or camera performance.",
+ "場面を選ぶ": "Choose a scene",
+ "動く合成映像で自動検出": "Auto detection on simulated video",
+ "判定履歴": "Reading history",
+ "0 件": "0 entries",
+ "履歴を消す": "Clear history",
+ "CSV保存": "Save CSV",
+ "変化した時点と目視結果を記録します。時刻を選ぶとその場面に戻れます。": "Changes and manual checks appear here. Select a timestamp to return to that frame.",
+ "映像時刻": "Video time",
+ "丸い信号": "Main light",
+ "判定方法": "Method",
+ "目視": "Review",
+ "検出条件・計測方法とデータの扱い": "How detection, timing and privacy work",
+ "横型の車両用信号機を、丸灯の色と円形のレンズの並びから自動で探します。複数の灯器が見つかったら、その後1台だけになっても保留します。候補が1秒以上連続してなくなると自動探索に戻ります。見落としがあるため、1台だけ検出されても自車に対応するとは限りません。": "The detector uses color and circular lens patterns to find horizontal traffic signals. After spotting multiple signals it withholds the reading even if only one remains. Automatic selection resumes after a full second with no candidates. A single detection can still be the wrong signal.",
+ "下段が左・直進・右の3灯で、点灯中の矢印と消灯中のレンズを確認できた場合に限り、矢印のない向きに丸灯の色を表示します。遮り、白飛び、ちらつき、別配置の矢印は誤認や見落としの原因になります。": "The lower row is assumed to have left, straight and right lamps. The main color is shown for directions with no active arrow only when the lit arrows and unlit lenses are visible. Occlusion, glare, flicker and other layouts can lead to errors.",
+ "「照合幅」は直近で新しく表示された方向の最初と最後の観測時刻の差です。映像の異なる3時点以上で照合します。青矢印・丸灯の青は0.10秒以上、下段を確認して赤・黄を表示する場合は0.35秒以上、同じ丸灯で点灯していた矢印が消えた場合は標準で1.20秒以上が必要です。端末の処理時間や信号が変わってからの総遅延とは異なります。1秒は目標です。": "Time span covers the first and last observations used for a newly displayed direction. We require at least three distinct frames. A green lamp or arrow needs at least 0.10 s, and assigning red or yellow needs at least 0.35 s. If a lit arrow disappears while the main color is unchanged, the default wait is 1.20 s. This span excludes end-to-end delay. One second is a target.",
+ "追加保留をオンにすると、同じ色の丸灯で一度見えた矢印が消えても、その方向に赤・黄を補いません。長い写り欠けは消灯と区別できません。最初から映らない矢印や、途中から解析した場合は誤認が残ります。逆光時の補助は追跡中の赤い丸と矢印の形が確認できる場合だけ働きます。": "Extended hold keeps a missing arrow’s direction unknown while the main color stays the same. A prolonged dropout can look like a real switch-off. The detector can still misread a scene if the arrow was missing at the start. Glare recovery requires a tracked red lamp and visible arrow shapes.",
+ "一時停止中は直前の結果が残ります。写真や時刻移動直後は1コマの参考値です。時刻移動や枠の変更で照合をやり直します。録画・画像をドラッグすると指定した固定範囲を検証できます。「自動に戻す」で全画面を探索します。": "Pausing retains the last reading. A photo or a frame after seeking gives only a single-frame estimate. Seeking or changing the region restarts the check. Drag to select a fixed area on a photo or video. Choose Reset to auto to search the whole frame.",
+ "室内カメラは許可したときだけ起動します。録画は任意、無音で最大約60秒。終了時や画面を離れたときはカメラを停止します。実際の車速や停車の検知は行いません。": "Camera access requires your permission. Optional recordings are silent and last up to about 60 seconds. Leaving this page or stopping the camera ends capture. The demo cannot detect vehicle speed or stops.",
+ "映像は端末内で処理します。入力切替で履歴が消えるため、必要な判定結果は先にCSVに保存してください。録画ファイルは「動画を保存」でダウンロードできます。": "All video processing stays on your device. Save the CSV before switching sources, as switching clears history. Use Save video to download a recording.",
+ "開発者向け · OpenLendaとの比較": "For developers · Compare with OpenLenda",
+ "以前の開発キットに対応する同じ動画の解析JSONを選択し、対象を手で囲みます。HTML単体ではAIモデルを実行しません。": "Load a matching analysis JSON file from the earlier toolkit and drag around the target. The standalone page does not run an AI model.",
+ "解析JSONを開く": "Open analysis JSON",
+ "簡易判定に戻す": "Use built-in detector",
+ "先に動画を開いてください。": "Open a video first.",
+ "映像は端末内で処理": "Video stays on your device",
+ "色と矢印を見比べる": "Compare lights and arrows",
+ "合成映像で試す": "Try a simulated scene",
+ "「再生」で灯器が移動します。「赤＋左」では左折に青矢印、直進に赤と表示されるか確認します。下段に遮りがある場面では見えない方向を不明にします。": "Press Play to see the signal move. In Red + left, check for a green arrow on the left and red straight ahead. Occluded directions should read unknown.",
+ "手前と奥の信号を比較する": "Compare near and far signals",
+ "「途中で手前が隠れる」を選び、奥の右矢印が表示されるかを比較します。最初から奥だけ見える場合は対策が効きません。": "Choose “Near signal becomes hidden” and check whether the farther right arrow appears. This safeguard requires both signals to have been seen first.",
+ "同じ映像で比べる": "Compare the same frames",
+ "「1台のカメラで判定を比べる」で場面を選ぶと自動で止まります。「4場面を自動計測する」を開いて計測を始めると、誤認と不明の数や表示までの時間を比較できます。": "Pick a scene under One camera, two versions. Playback pauses automatically. Open Measure all 4 scenes for false readings, unknowns and time to a correct reading.",
+ "ガラス越しの視界を比べる": "Try different viewing conditions",
+ "「フロントガラス越しの見え方」で条件を選びます。映像の下の「○秒まで再生」で、特徴が出る時刻まで再生します。小窓の元映像は判定に使いません。": "Select a scene under Through the windshield. Use the timed playback button to reach the key moment. The detector does not see the reference inset.",
+ "録画や写真を開く": "Open a recording or photo",
+ "映像全体から自動検出します。位置が合わないときは一つの信号機だけをドラッグで囲みます。認識できない場合は明るさ、距離、画角を確認してください。": "Automatic detection searches the entire frame. Drag around a single signal to limit the search. Check lighting, distance and framing if the detector struggles.",
+ "室内でカメラを試す": "Test the camera indoors",
+ "別の端末に表示した合成信号にカメラを向けます。画面内で丸灯も矢印も大きく、正面から見えるようにします。": "Point the camera at the simulated signal on a second screen. Frame it head-on so the main light and arrows are large enough to see.",
+ "記録を残す": "Save your observations",
+ "映像と比べて目視結果を記録し、CSVと画像を保存できます。": "Compare the results with the image and record your assessment. You can save a CSV and a still frame.",
+ "表示は実験用の候補です。運転中や公道での判断には使わないでください。": "For experiments only. Do not use this demo while driving or to make decisions on public roads.",
+ "閉じる": "Close",
+ "室内で自動検出を試す": "Test detection indoors",
+ "カメラ映像を端末内で解析します。音声は取得しません。録画は開始後に「録画」を押した場合のみ、最大約60秒です。": "Video is processed on this device without audio. Recording starts only when you select Record and lasts up to about 60 seconds.",
+ "運転中は使用しないでください。停止・発進や進行の判断はできません。動作検証には別の画面に映した合成信号を使ってください。": "Do not use while driving. The demo cannot tell you when to stop, start or proceed. Use a simulated signal on a second screen to test it indoors.",
+ "カメラ開始": "Start camera",
+ "赤": "Red",
+ "青": "Green",
+ "黄": "Yellow",
+ "・": "/",
+ "未検出": "None detected",
+ "発光物が多すぎます。対象を絞ってください。": "Too many bright objects. Narrow the selection.",
+ "丸い灯火が複数あります。信号機を一つだけ囲んでください。": "Multiple round lights. Select a single signal.",
+ "矢印の候補だけが見えます。丸い信号と一緒に囲んでください。": "Only arrows are visible. Include the main light in the selection.",
+ "点灯色を特定できません。暗さ、白飛び、灯火の大きさを確認してください。": "Color unclear. Check lighting, glare and the size of the light.",
+ "丸い灯火が枠に触れています。少し広めに囲んでください。": "The main light touches the edge. Widen the selection.",
+ "別の発光物があります。対象を絞ってください。": "Another light is visible. Narrow the selection.",
+ "青い光の向きが不明です。矢印の縁まで映る場面で確認してください。": "Green shape unclear. Look for a frame with visible arrow edges.",
+ "矢印の候補が重なっています。方向は保留しました。": "Arrow candidates overlap. Direction unknown.",
+ "青い丸と別の矢印候補が混在しています。信号機を絞ってください。": "A green main light and an arrow overlap. Select a single signal.",
+ "青矢印": "Green arrow",
+ "発光物が多く、灯器を絞れません。": "Too many bright objects to isolate the signal.",
+ "丸い光が多すぎるため保留しています。": "Too many round lights. Reading withheld.",
+ "別の灯火も近くにあります。": "Other lights are nearby.",
+ "矢印の輪郭・位置を確認できません。": "The arrow outline or position is unclear.",
+ "下段の全体を確認できません。見えない方向は不明です。": "Part of the lower row is obscured. Hidden directions are unknown.",
+ "横型の信号機を探しています。遠い・暗い・欠けた灯器は保留します。": "Looking for a horizontal signal. Distant, dark or incomplete signals stay unknown.",
+ "複数の灯器があります。自車線の信号を選べないため保留します。": "Multiple signals detected. Which one applies to this lane is unclear.",
+ "確認中。矢印だけが減ったため、消灯の候補を0.70秒以上照合します。": "Checking for 0.70 s or longer because fewer arrows are visible.",
+ "確認中。矢印の一時的な写り欠けを考慮し、0.35秒以上照合します。": "Checking at least 0.35 s of footage in case an arrow briefly disappeared.",
+ "確認中。異なる時刻の3コマ以上で点灯と位置を照合しています。": "Comparing the light and its position across at least three distinct frames.",
+ "光が強くレンズを確認できません。追跡できた赤い丸と、形の見える矢印だけを表示します。": "Glare obscures the lenses. Only the tracked red light and visible arrow shapes are shown.",
+ "先ほどは複数の信号機がありました。手前が隠れた可能性があるため、残った1つを自動では選びません。": "Multiple signals were visible earlier. The nearer one may be hidden, so the remaining signal has not been selected.",
+ "時刻を取得できません。": "Timestamp unavailable.",
+ "映像の更新を待っています。": "Waiting for a new frame.",
+ "確認中。同じ時刻の映像です。": "Waiting for a different frame timestamp.",
+ "位置を絞れません。": "Unable to isolate the signal.",
+ "は消灯か写り欠けか区別できず、丸灯が同じ色の間は消灯の判定を保留します。": "remains unknown while the main color stays the same. The arrow may be off or missing from the image.",
+ "は消灯か写り欠けかを照合中です。1.20秒連続で暗さを確認するまで保留します。": "is under review. Waiting for at least 1.20 s of continuous darkness.",
+ "確認中。方向ごとに異なる時刻の映像を照合しています。": "Checking each direction over several frames.",
+ "方向を読み取れません。": "Direction unclear.",
+ "赤＋左": "Red + left",
+ "赤＋左・直進": "Red + left and straight",
+ "赤＋直進": "Red + straight",
+ "赤＋右": "Red + right",
+ "下段に遮り": "Lower row blocked",
+ "複数": "Multiple lights",
+ "消灯": "Lights off",
+ "瑞江駅西通り高速下": "Mizue Station West underpass",
+ "江戸川区": "Edogawa",
+ "カーブと橋脚": "Bend and bridge",
+ "狭いカーブの先の信号を探す。": "Track the signal beyond a narrow bend.",
+ "大原": "Ohara",
+ "杉並区": "Suginami",
+ "多車線・正面": "Multi-lane approach",
+ "多車線の道路で、矢印が増える瞬間を確認。": "Watch for an additional arrow on a multi-lane road.",
+ "新宿五丁目東": "Shinjuku 5-chome East",
+ "新宿区": "Shinjuku",
+ "斜めの交差点": "Skewed junction",
+ "位置が横へ動く信号と矢印の切り替えを確認。": "Follow a signal that moves sideways as its arrows change.",
+ "西麻布": "Nishi-Azabu",
+ "港区": "Minato",
+ "橋脚・夜間想定": "Underpass at night",
+ "暗い背景で矢印が変わる場面を確認。": "Watch the arrows change in low light.",
+ "手前と奥": "Near and far",
+ "架空の交差点": "Simulated junction",
+ "異なる青矢印": "Conflicting arrows",
+ "別の交差点の灯器が重なる場合は保留する。": "Check whether the reading is withheld when two intersections are visible.",
+ "通常": "Clear view",
+ "比較の基準": "Baseline",
+ "視界を妨げる効果を加えず、同じ点灯順で再生します。": "The same signal sequence with no visual effects.",
+ "蒸気・結露": "Condensation",
+ "にじみと曇り": "Fogged glass",
+ "ガラスが白く曇り、矢印が変わった後に少しずつ見通しが戻ります。": "The windshield fogs up and slowly clears after the arrow changes.",
+ "積雪・凍結": "Snow and ice",
+ "雪片と霜": "Snowflakes and frost",
+ "霜が視界を覆い、中央から徐々に晴れる様子を短縮しています。": "Frost covers the windshield and clears from the center in this time-compressed scene.",
+ "夏の西日": "Low summer sun",
+ "強い逆光と白飛び": "Glare and clipping",
+ "逆光で周囲の形が消え、赤や緑の光だけが残ります。灯器の並びを確かめられない場合の保留を確認します。": "Glare washes out the housing, leaving only colored lights. See which directions remain unknown.",
+ "雨滴とワイパー": "Rain and wipers",
+ "水滴の屈折と遮り": "Drops and distortion",
+ "雨粒で輪郭が崩れ、ワイパーが横切った後に視界が戻ります。": "Droplets blur the outlines until a wiper clears the windshield.",
+ "LEDの写り欠け": "LED dropout",
+ "一時的な消灯に見える": "Brief loss of light",
+ "点灯中の矢印や丸灯が一時的に写らないコマを合成します。実際の点滅周波数の再現は行いません。": "A lit lamp or arrow disappears from selected frames. The simulation does not model actual LED frequencies.",
+ "夜の映り込み": "Night reflections",
+ "色の似た光と反射": "Colored lights",
+ "夜の道路に、室内灯の映り込みや赤・緑の光が重なります。色の似た光を誤って拾わないか見比べます。": "Interior reflections and red and green lights appear over a night scene. Watch for false detections.",
+ "大型車の遮り": "Large vehicle",
+ "手前を車両が横断": "Signal blocked",
+ "車体で灯器が隠れている間に矢印が変わります。以前の表示が残らないか確認できます。": "The arrows change behind a passing vehicle. Check whether an outdated reading remains.",
+ "秒まで再生": "Play to",
+ "視界の変化は模擬です。気温・湿度・照度の実測値や実機性能を示すものではありません。": "These effects are simulated. They do not measure temperature, humidity, light levels or camera performance.",
+ "0.90秒の写り欠け": "0.90 s dropout",
+ "点灯中の直進矢印が消えて見える": "A lit arrow disappears",
+ "直進矢印は点灯中。0.90秒間だけ映像に写りません。旧版の赤と、改善版の保留を見比べます。": "The straight arrow stays lit but is missing for 0.90 s. Compare the earlier red reading with the current unknown.",
+ "強い西日": "Strong glare",
+ "輪郭が残った矢印を確認": "Recognizable arrow shapes",
+ "直進矢印が加わります。丸灯と矢印の形が残るときだけ追跡します。下段の見えないレンズは不明です。": "The straight arrow lights up. Tracking requires the red light and visible arrow shapes. Obscured lenses remain unknown.",
+ "実際の消灯": "Arrow switches off",
+ "直進矢印が消えて戻らない": "The straight arrow stays off",
+ "2秒で直進矢印が消えます。標準設定では消灯から赤を表示するまでに1.2秒以上かかります。": "The straight arrow switches off at 2 s. The default setting waits at least 1.2 s before showing red.",
+ "1.60秒の写り欠け": "1.60 s dropout",
+ "長い欠落で起きる誤認": "A longer gap can mislead",
+ "直進矢印は点灯中。1.60秒映らないと、標準設定でも赤と誤認し得ます。下の追加保留をオンにして比べられます。": "The straight arrow stays lit. A 1.60 s dropout can produce a false red with default settings. Try extended hold below.",
+ "読込中": "Loading",
+ "途絶": "Video stalled",
+ "範囲未指定": "Select area",
+ "直進　旧版": "Straight · earlier",
+ "／ 改善版": "/ current",
+ "秒": "s",
+ "上の右折比較は複数の灯器に対する保留処理の有無、こちらはv0.2との比較です。": "The right-turn test above isolates the multiple-signal safeguard. This table compares the current version with v0.2.",
+ "旧版と改善版は同じ時刻の画素を使います。色付きの枠は2つの表示が異なる方向です。": "Both versions receive the same pixels at the same time. Outlines highlight different readings.",
+ "1コマ": "One frame",
+ "1コマだけでは消灯か写り欠けかを識別できません。比較するには場面を選んでください。": "A single frame cannot distinguish an unlit arrow from a dropout. Pick a scene to compare.",
+ "2つの版の比較は自動検出の合成映像で利用できます。": "Version comparisons are available in automatic mode with simulated video.",
+ "秒で停止": "s auto-pause",
+ "先頭に戻りました。再生して照合してください。": "Back at the start. Press Play to compare frames.",
+ "計測を中止しました。": "Test canceled.",
+ "直進の比較": "Straight",
+ "標準": "Default",
+ "追加保留": "Extended hold",
+ "0.90秒": "0.90 s",
+ "1.60秒": "1.60 s",
+ "欠け\n全": "dropout",
+ "コマ": "Frame number",
+ "西日\n青矢印まで": "Glare\nTo arrow",
+ "消灯\n赤まで": "Off\nTo red",
+ "赤と誤認": "False red",
+ "\n不明": "Unknown",
+ "未表示": "No result",
+ "中止": "Cancel",
+ "計測完了　360 / 360": "Complete · 360 / 360",
+ "中断しました。別のブラウザでもお試しください。": "Interrupted. Try another browser.",
+ "再計測": "Run again",
+ "合成場面": "Simulated scene",
+ "映像位置ms": "Time (ms)",
+ "直進の設定": "Expected straight",
+ "両方が見える": "Both visible",
+ "途中で手前が隠れる": "Near signal becomes hidden",
+ "最初から手前が隠れる": "Near signal hidden from the start",
+ "2つの候補を確かめ、両方とも選ばず保留できるかを確認します。": "Both signals are visible. Check that the detector leaves both unselected.",
+ "2つ見えた後に手前の灯器を車体が覆います。3.20秒で一時停止します。続きを再生すると、手前が再び見えます。": "A vehicle blocks the near signal after both signals have appeared. The demo pauses at 3.20 s. Resume to see the nearer signal again.",
+ "開始時から奥だけが見えます。先に2つの灯器を検出していないため、対策後も奥の右矢印が表示される例です。": "Only the farther signal is visible at the start. With no prior sighting of both signals, the detector still displays the far signal’s right arrow.",
+ "自車線の特定はできません。": "The detector cannot identify your lane’s signal.",
+ "対策前": "Before",
+ "対策後": "After",
+ "右折　対策前": "Right · before",
+ "／ 対策後": "/ after",
+ "場面": "Scene",
+ "対策後の右折不明": "Unknown (after)",
+ "両方見える": "Both visible",
+ "途中で隠れる": "Hidden later",
+ "最初から隠れる": "Hidden at start",
+ "計測完了　270 / 270": "Complete · 270 / 270",
+ "計測を中断しました。": "Test interrupted.",
+ "3場面を再計測": "Repeat 3 tests",
+ "検出灯器数": "Signals detected",
+ "対策前左折": "Left before",
+ "対策前直進": "Straight before",
+ "対策前右折": "Right before",
+ "対策後左折": "Left after",
+ "対策後直進": "Straight after",
+ "対策後右折": "Right after",
+ "現在の判定方法で同じ場面を開きます。": "Opening this frame with the current detection method.",
+ "件": "entries",
+ "室内カメラの時刻は映像側の時刻です。録画開始位置とは異なります。入力切替前にCSVで保存してください。": "Camera timestamps refer to the incoming stream. The recording starts at a different time. Save the CSV before switching sources.",
+ "表示は直近80件。CSVには保持中の全件を保存します。": "Showing the latest 80 entries. The CSV contains all retained entries.",
+ "再生時刻から録画の場面へ戻れます。入力切替で履歴が消えます。": "Select a time to review the frame. Switching inputs clears history.",
+ "最初の": "Earliest entries removed",
+ "件は上限を超えました。": "entries exceeded the limit.",
+ "入力種別": "Source",
+ "映像秒": "Time (s)",
+ "状態": "Status",
+ "丸灯": "Main light",
+ "照合幅ms": "Time span (ms)",
+ "補足": "Notes",
+ "範囲ID": "Region ID",
+ "左端比率": "Left ratio",
+ "上端比率": "Top ratio",
+ "幅比率": "Width ratio",
+ "高さ比率": "Height ratio",
+ "オン": "On",
+ "オフ": "Off",
+ "解析JSON": "Analysis JSON",
+ "自動": "Auto",
+ "指定枠": "Manual",
+ "基本": "Basics",
+ "画像": "Image",
+ "信号": "Light",
+ "未確認": "Unverified",
+ "方向": "directions",
+ "青矢印なし": "No green arrows",
+ "下段未確認": "Row unclear",
+ "確認中": "Checking",
+ "連続するコマを照合中": "Comparing successive frames",
+ "方向を特定できません": "Direction unknown",
+ "1コマだけの参考値です。矢印の一時的な写り欠けと消灯は区別できません。": "Single frame only. A brief dropout can look like a real switch-off.",
+ "丸い灯火と下段3灯の見え方から推定。自車に対応する信号かは判断できません。": "Estimate based on the main light and all three lower lamps. The relevant lane is unknown.",
+ "判読できない方向は不明です。自車線の特定は行いません。": "Unreadable directions stay unknown. The detector cannot identify the relevant lane.",
+ "参考値": "Estimate",
+ "一部": "Partial",
+ "探索中": "Searching",
+ "目標": "Target",
+ "静止": "Still",
+ "保留": "Withheld",
+ "1秒超": "Over 1 s",
+ "1秒以内": "Within 1 s",
+ "映像開始": "Camera",
+ "再生開始": "Playback",
+ "から最初の3方向表示まで": "Time to first full reading",
+ "（実測）": "measured",
+ "再生すると、位置と点灯の一致にかかった時間を計測します。": "Play to time the first reading with all three directions.",
+ "外部APIなし · 読めない場合は1秒を超えても保留": "On-device · Unclear readings can stay unknown beyond 1 s.",
+ "指定待ち": "Select area",
+ "丸灯と矢印を含めて一つだけ囲んでください。": "Select a single signal, including its main light and arrows.",
+ "枠が小さすぎます。": "Region too small.",
+ "手動枠内の簡易候補。灯器の並びは未確認です。": "Basic estimate from the selected area. Signal layout unverified.",
+ "静止中は点灯の見える矢印だけを表示します。消灯の照合には連続した映像が必要です。": "A still frame shows visible arrows only. Checking for a switch-off requires multiple frames.",
+ "映像の遅延のため判定を取り消しました。": "Reading cleared due to a video delay.",
+ "逆光・部分": "Glare · partial",
+ "3回以上一致": "3+ matches",
+ "部分表示": "Partial",
+ "一時停止": "Pause",
+ "簡易・自動へ": "Built-in auto",
+ "追加保留 ·": "Hold ·",
+ "複数・保留": "Multiple · held",
+ "自動探索中": "Searching",
+ "写真": "Photo",
+ "全画面から自動探索": "Searching full frame",
+ "ドラッグで手動指定": "Drag to select",
+ "ドラッグで枠を変更": "Drag to resize",
+ "対象の灯器をドラッグで囲みます。": "Drag around the target signal.",
+ "同じ動画の解析JSONを選べます。": "You can open a matching analysis JSON file.",
+ "現在のコマを読み込み中です。": "Loading this frame.",
+ "映像の更新が途絶えたため、候補を消去しました。": "Video stalled. The last reading was cleared.",
+ "コマを読み取れません。": "Cannot read the frame.",
+ "現在のフレームを読み込んでいます。": "Loading the current frame.",
+ "再生できません。対応形式を確認してください。": "Playback failed. Check the video format.",
+ "指定の時刻へ移動中です。": "Seeking to the selected time.",
+ "読み込み中です。": "Loading.",
+ "基本デモ · 合成映像": "Basic demo · Simulation",
+ "視界テスト · 合成映像": "Visibility test · Simulation",
+ "接近デモ · 合成映像": "Approach · Simulation",
+ "信号機を自動で探す": "Find the traffic signal",
+ "交差点": "Intersection",
+ "目視を記録した履歴が消えます。映像を切り替えますか？": "Switching clips will clear your manual reviews. Switch anyway?",
+ "いずれかを選ぶと、遠くの灯器が近づく映像を自動で再生します。": "Pick a road to see a signal appear in the distance and move closer.",
+ "出典・日本損害保険協会 2025年版 ↗": "Source · GIAJ 2025 ↗",
+ "試し撮り": "Camera sample",
+ "録画映像": "Recorded video",
+ "読み込み中…": "Loading…",
+ "読み込めませんでした。H.264形式のMP4や、JPEG・PNG画像で試してください。": "Unable to open this file. Try an H.264 MP4, JPEG or PNG.",
+ "ファイルを確認してください。": "Check the selected file.",
+ "映像の続きを読み込み中です。": "Buffering video.",
+ "対象範囲を選んでいます。": "Selecting a region.",
+ "信号機全体をドラッグで囲んでください。": "Drag a box around the whole signal.",
+ "この映像の判定履歴を消しますか？": "Clear this clip’s reading history?",
+ "目視結果「": "Saved review",
+ "」を記録しました。": "saved.",
+ "カメラを終了しました。履歴はCSVで保存できます。": "Camera stopped. Save the CSV to keep your readings.",
+ "カメラ停止中": "Camera off",
+ "終了しました。": "Session ended.",
+ "停止中": "Stopped",
+ "開始後はブラウザのカメラ許可を確認してください。": "Your browser will ask for camera permission if needed.",
+ "この環境ではカメラが利用できません。HTTPSの公開版か録画ファイルでお試しください。": "Camera unavailable. Try the HTTPS demo or a recorded video.",
+ "カメラの許可を待っています。": "Waiting for camera permission.",
+ "自動検出中": "Detecting signals",
+ "カメラを起動中…": "Starting camera…",
+ "録画非対応": "Cannot record",
+ "録画なし": "Not recording",
+ "カメラの映像を受信できませんでした。": "No camera video received.",
+ "カメラを再生できませんでした。": "Camera playback failed.",
+ "カメラが使えません。ブラウザの許可や他のアプリで使用中でないか確認してください。": "Camera unavailable. Check your browser permissions or close other apps using the camera.",
+ "保存を準備中": "Preparing video",
+ "録画に失敗しました。": "Recording failed.",
+ "動画を保存できませんでした。": "Could not save the video.",
+ "録画を停止しました。「動画を保存」で端末に保存できます。": "Recording stopped. Choose Save video to keep a copy on this device.",
+ "録画停止": "Stop recording",
+ "録画はこの環境で利用できません。": "Recording is unavailable in this browser.",
+ "動画が一致しません。解析に使った動画とJSONの組を確認してください。": "Video mismatch. Select the video and JSON file used for the same analysis.",
+ "解析ラベルの順番が一致しません。": "Analysis labels are in the wrong order.",
+ "解析データにフレームがありません。": "Analysis contains no frames.",
+ "解析時刻または検出件数が不正です。": "Invalid analysis timestamp or detection count.",
+ "解析結果に不正なラベルまたは座標があります。": "Invalid label or coordinates in analysis.",
+ "枠の中にモデルの検出候補がありません。": "No model detections in this region.",
+ "丸い信号が一つに定まりません。矢印のみの結果も保留します。": "No single main light identified. Arrow-only detections are withheld.",
+ "検出枠が指定範囲を越えています。": "The detected box extends beyond the selection.",
+ "同じ灯器の矢印かどうか判定できません。": "Cannot confirm that the arrows belong to the same signal.",
+ "青い丸と矢印が同時に検出されました。": "Both a green main light and an arrow were detected.",
+ "解析ファイル内の候補です。対象の車線・時刻・方向を元映像で確認してください。": "Candidates from the analysis file. Check the lane, time and direction against the original video.",
+ "この時刻に対応する解析結果がありません。": "No analysis for this time.",
+ "JSONが32MBを超えました。動画を短く分けて解析してください。": "JSON file exceeds 32 MB. Analyze shorter clips.",
+ "OpenLendaの解析結果に切り替えました。": "Switched to OpenLenda results.",
+ "解析": "Analysis",
+ "正しい解析JSONを選択してください。": "Select a valid analysis JSON file."
+});
+const languageKey='signal-review.language';
+const originalText=new WeakMap(),originalAria=new WeakMap();
+let locale='ja';
+function startLanguage(){
+ const explicit=new URLSearchParams(location.search).get('lang');
+ if(explicit==='ja'||explicit==='en')return explicit;
+ try{return localStorage.getItem(languageKey)==='en'?'en':'ja'}catch{return 'ja'}
+}
+function inEnglish(text){
+ const key=text.trim();
+ if(!key||!/[ぁ-鿿]/u.test(key))return text;
+ const word=x=>english[x]??x;
+ if(key in english)return text.replace(key,()=>english[key]).replace(/　/g,' ');
+ const list=s=>s.split('・').map(word).join(', ');
+ const m=(r,formatter)=>{const parts=key.match(r);return parts?formatter(...parts.slice(1)):''};
+ const value=
+  m(/^(赤|青|黄)信号$/,word)||
+  m(/^青矢印 (\d+)方向$/,n=>n+' green arrow'+(n==='1'?'':'s'))||
+  m(/^([\d.]+) 秒$/,n=>n+' s')||
+  m(/^([\d.]+)秒まで再生$/,n=>'Play to '+n+' s')||
+  m(/^([\d.]+) 秒で停止$/,n=>'Pause at '+n+' s')||
+  m(/^(\d+) 件$/,n=>n+(n==='1'?' entry':' entries'))||
+  m(/^(.+)交差点$/,x=>word(x)+' intersection')||
+  m(/^追加保留 · (.+)$/,x=>'Hold · '+word(x))||
+  m(/^(映像開始|再生開始)から最初の3方向表示まで ([\d.]+) 秒（実測）$/,(_,n)=> 'First full reading in '+n+' s')||
+  m(/^直進　旧版 (.+) ／ 改善版 (.+)$/,(a,b)=>'Straight · earlier '+word(a)+' / current '+word(b))||
+  m(/^右折　対策前 (.+) ／ 対策後 (.+)$/,(a,b)=>'Right · before '+word(a)+' / after '+word(b))||
+  m(/^(対策前|対策後)　(.+)$/,(a,b)=>word(a)+' · '+word(b))||
+  m(/^([左右折直進・]+)(は消灯か写り欠けか.+)$/, (a,b)=>list(a)+' — '+(b.includes('1.20')?'Checking for 1.20 s of continuous darkness.':'Reading withheld until the arrow returns or the main color changes.'))||
+  m(/^([左右折直進・]+)$/,list)||
+  m(/^([左右折直進]+) (赤|青|黄|不明|青矢印)$/, (a,b)=>word(a)+' · '+word(b))||
+  m(/^([\d.]+)秒欠け\n全(\d+)コマ$/,(t,n)=>t+' s gap\n'+n+' frames')||
+  m(/^赤と誤認 (\d+)\n不明 (\d+)$/,(a,b)=>'False red '+a+'\nUnknown '+b)||
+  m(/^(.+) 最初の(\d+)件は上限を超えました。$/,(a,n)=>word(a)+' Oldest entries removed at the limit · '+n)||
+  m(/^目視結果「(.+)」を記録しました。$/,a=>'Review saved · '+word(a));
+ if(value)return value;
+ for(const separator of [' ／ ',' / ','　',' 自車線の特定はできません。']){
+  if(key.includes(separator)){
+   if(separator.startsWith(' 自'))return word(key.slice(0,-separator.length))+' '+word(separator.trim());
+   return key.split(separator).map(inEnglish).join(separator==='　'?' · ':' / ');
+  }
+ }
+ return text;
+}
+const uiText=raw=>locale==='en'&&typeof raw==='string'?inEnglish(raw):raw;
+function putText(el,val){
+ const source=String(val??'');
+ const display=locale==='en'&&source==='録画'&&el.id!=='recordNow'?'Recording':uiText(source);
+ if(el.textContent!==display)el.textContent=display;
+ if(el.firstChild)originalText.set(el.firstChild,source);
+}
+function setAria(el,key){
+ originalAria.set(el,key);
+ const label=uiText(key);
+ if(el.getAttribute('aria-label')!==label)el.setAttribute('aria-label',label);
+}
+function localizedNode(key){
+ const node=document.createTextNode(uiText(key));originalText.set(node,key);return node
+}
+function switchLanguage(code,remember=false){
+ locale=code==='en'?'en':'ja';
+ document.documentElement.lang=locale;
+ document.title=uiText('信号レビュー 0.3.2｜複数の信号機と矢印の写り欠け');
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ for(let n=walker.nextNode();n;n=walker.nextNode()){
+  const el=n.parentElement;
+  if(!el||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.closest('#languages'))continue;
+  if(el.id==='srcName'&&(kind==='image'||kind==='video'))continue;
+  const original=originalText.get(n)??n.data;
+  if(!/[ぁ-鿿]/u.test(original))continue;
+  originalText.set(n,original);
+  const out=locale==='en'&&original==='録画'&&el.id!=='recordNow'?'Recording':uiText(original);if(out!==n.data)n.data=out;
+ }
+ for(const el of document.querySelectorAll('[aria-label]:not(#languages)')){
+  setAria(el,originalAria.get(el)??el.getAttribute('aria-label'));
+ }
+ for(const button of document.querySelectorAll('#languages button')){
+  button.setAttribute('aria-pressed',String(button.dataset.lang===locale));
+ }
+ if(!remember)return;
+ try{localStorage.setItem(languageKey,locale)}catch{}
+ try{
+  const url=new URL(location.href);url.searchParams.set('lang',locale);
+  history.replaceState(history.state,'',url.href);
+ }catch{}
+}
+
 // 画像から得た候補と録画後の検証用データ形式。信号の意味や発進可否は出力しない。
 const names={red:'赤',green:'青',yellow:'黄',none:'不明'};
 const tones={red:'#e54747',green:'#0aa986',yellow:'#eeab12',none:'#91a1b1'};
@@ -997,7 +1571,7 @@ const source=document.createElement('canvas'),sc=source.getContext('2d',{willRea
 const V=$('video'), secLen=3, fullLen=secLen*demoCases.length, st=new Vote(),oldVote=new PreviousVote(),search=new FrameSearch(),conflicts=new HeadConflict(),noConflictVote=new Vote();
 let kind='demo',t=0,total=fullLen,running=false,loaded=true,sourceURL='',file=null,version=0,epoch=0,rectUse=null,selection=0,drag=null,prevTick=0,lastSample=-Infinity,activeDemo=-1,model=null;
 let logs=[],trimmed=0,latest=unknown(''),latestMode='',toastT=0;
-function flash(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,4200)}
+function flash(msg){putText($('toast'),msg);$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,4200)}
 function fmt(s,dec=true){const ms=Math.floor(Math.max(0,s||0)*10+1e-5),pad=n=>String(n).padStart(2,'0');return pad(Math.floor(ms/600))+':'+pad(Math.floor(ms/10)%60)+(dec?'.'+ms%10:'')}
 function frameSize(w,h){
  const k=Math.min(1,2560/Math.max(w,h));source.width=display.width=Math.max(1,Math.round(w*k));source.height=display.height=Math.max(1,Math.round(h*k));
@@ -1175,13 +1749,13 @@ function weatherLabel(){
  $('refView').hidden=!inWeather()||weather===0;
  if(inWeather()){
   $('refView').hidden=!$('refToggle').checked||weather===0;
-  $('peak').textContent=compareMoment().toFixed(2)+'秒まで再生';
+  putText($('peak'),compareMoment().toFixed(2)+'秒まで再生');
  }
  for(const [i,b] of [...$('weatherList').children].entries()){
   const on=inWeather()&&i===weather;
   b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
  }
- $('wxNote').textContent=(inWeather()?conditions[weather][2]+'　':'')+'視界の変化は模擬です。気温・湿度・照度の実測値や実機性能を示すものではありません。';
+ putText($('wxNote'),(inWeather()?conditions[weather][2]+'　':'')+'視界の変化は模擬です。気温・湿度・照度の実測値や実機性能を示すものではありません。');
 }
 $('refToggle').onchange=weatherLabel;
 const compareMoment=()=>labEntry()?.[3]??(weather===5?2.46:weather===4?4.27:3.35);
@@ -1218,19 +1792,18 @@ function compareRows(v,mode){
  const now=directionsOf(v);
  for(const [i,d] of dirKeys.entries()){
   const a=$('prev'+d),b=$('new'+d);
-  a.textContent=a.dataset.k=older?older[i]:'—';
-  b.textContent=b.dataset.k=loaded?now[i]:'—';
+  putText(a,a.dataset.k=older?older[i]:'—');
+  putText(b,b.dataset.k=loaded?now[i]:'—');
   b.dataset.diff=String(!!older&&older[i]!==now[i]);
  }
  $('instantCompare').hidden=!(older&&labEntry());
- $('instantCompare').textContent=older?'直進　旧版 '+older[1]+' ／ 改善版 '+now[1]:'';
- $('checkTime').textContent=loaded?t.toFixed(2)+' 秒':'—';
+ putText($('instantCompare'),older?'直進　旧版 '+older[1]+' ／ 改善版 '+now[1]:'');
+ putText($('checkTime'),loaded?t.toFixed(2)+' 秒':'—');
  const chosen=labEntry();
  const note=isPair()?'上の右折比較は複数の灯器に対する保留処理の有無、こちらはv0.2との比較です。':chosen?chosen[4]:'旧版と改善版は同じ時刻の画素を使います。色付きの枠は2つの表示が異なる方向です。';
- $('difference').textContent=mode==='1コマ'?'1コマだけでは消灯か写り欠けかを識別できません。比較するには場面を選んでください。':
-  (kind!=='demo'||!auto?'2つの版の比較は自動検出の合成映像で利用できます。':note);
+ putText($('difference'),mode==='1コマ'?'1コマだけでは消灯か写り欠けかを識別できません。比較するには場面を選んでください。':(kind!=='demo'||!auto?'2つの版の比較は自動検出の合成映像で利用できます。':note));
  $('comparePill').hidden=!inWeather()||!chosen||stopAt===null;
- $('comparePill').textContent=stopAt===null?'':stopAt.toFixed(2)+' 秒で停止';
+ putText($('comparePill'),stopAt===null?'':stopAt.toFixed(2)+' 秒で停止');
  for(const b of $('cases').children){
   const on=inWeather()&&Number(b.dataset.case)===weather;
   b.disabled=isLive()||camBusy;
@@ -1252,15 +1825,15 @@ $('guardOff').onchange=()=>{
 let benchmark=null,benchData=null;
 function stopBenchmark(){
  if(!benchmark)return;
- if(benchmark.pair){benchmark=null;$('pairProgress').textContent='計測を中止しました。';$('runPair').textContent='3場面を自動計測';return}
- benchmark=null;$('benchProgress').textContent='計測を中止しました。';
- $('runBench').textContent='計測開始';
+ if(benchmark.pair){benchmark=null;putText($('pairProgress'),'計測を中止しました。');putText($('runPair'),'3場面を自動計測');return}
+ benchmark=null;putText($('benchProgress'),'計測を中止しました。');
+ putText($('runBench'),'計測開始');
 }
 function renderBench(data){
  const body=$('benchLines');body.replaceChildren();
  function cell(value,header=false){
   const field=document.createElement(header?'b':'span');
-  field.textContent=value;body.append(field)
+  putText(field,value);body.append(field)
  }
  for(const title of ['直進の比較','旧版','標準','追加保留'])cell(title,true);
  for(const r of data){
@@ -1285,7 +1858,7 @@ $('runBench').onclick=async()=>{
  if(isLive()||camBusy)return;
  pause();
  const ticket=benchmark={};
- $('benchReport').hidden=true;$('runBench').textContent='中止';
+ $('benchReport').hidden=true;putText($('runBench'),'中止');
  const report=[];
  try{
   const video=makeSurface(),ctx=video.getContext('2d',{willReadFrequently:true});
@@ -1296,7 +1869,7 @@ $('runBench').onclick=async()=>{
    for(let j=0;j<90;j++){
     if(benchmark!==ticket)return;
     if(j%2===0){
-     $('benchProgress').textContent=label+'　'+(90*report.length+j)+' / 360';
+     putText($('benchProgress'),label+'　'+(90*report.length+j)+' / 360');
      await new Promise(requestAnimationFrame);
      if(benchmark!==ticket)return
     }
@@ -1312,11 +1885,11 @@ $('runBench').onclick=async()=>{
    report.push(record)
   }
   renderBench(report);benchData=report;
-  $('benchProgress').textContent='計測完了　360 / 360';
+  putText($('benchProgress'),'計測完了　360 / 360');
  }catch{
-  $('benchProgress').textContent='中断しました。別のブラウザでもお試しください。'
+  putText($('benchProgress'),'中断しました。別のブラウザでもお試しください。')
  }finally{
-  if(benchmark===ticket){benchmark=null;$('runBench').textContent='再計測'}
+  if(benchmark===ticket){benchmark=null;putText($('runBench'),'再計測')}
  }
 };
 $('benchCsv').onclick=()=>{
@@ -1335,7 +1908,7 @@ let pairMode=null,pairBefore=null,pairData=null;
 const pairHint=$('pairWhy').textContent;
 const isPair=()=>kind==='demo'&&route===4&&pairMode!==null;
 for(const [i,label] of pairLabels.entries()){
- const b=document.createElement('button');b.textContent=label;
+ const b=document.createElement('button');putText(b,label);
  b.onclick=()=>{if(beforeSwitch()){sample(4,i);stopAt=3.2;revealPlayer()}};
  $('pairCases').append(b)
 }
@@ -1346,14 +1919,14 @@ function updatePair(v,mode){
   b.setAttribute('aria-pressed',String(isPair()&&pairMode===i));
  }
  $('pairReadout').hidden=!show;
- if(!isPair()){$('pairWhy').textContent=pairHint;return}
- $('pairWhy').textContent=pairNotes[pairMode]+' 自車線の特定はできません。';
+ if(!isPair()){putText($('pairWhy'),pairHint);return}
+ putText($('pairWhy'),pairNotes[pairMode]+' 自車線の特定はできません。');
  if(!show)return;
  const prior=pairBefore&&!['読込中','途絶','1コマ','範囲未指定'].includes(mode)?directionsOf(pairBefore)[2]:'—';
  const now=directionsOf(v)[2];
- $('pairPrior').textContent='対策前　'+prior;$('pairNow').textContent='対策後　'+now;
+ putText($('pairPrior'),'対策前　'+prior);putText($('pairNow'),'対策後　'+now);
  $('instantCompare').hidden=false;
- $('instantCompare').textContent='右折　対策前 '+prior+' ／ 対策後 '+now;
+ putText($('instantCompare'),'右折　対策前 '+prior+' ／ 対策後 '+now);
  $('comparePill').hidden=stopAt===null;
 }
 $('runPair').onclick=async()=>{
@@ -1361,7 +1934,7 @@ $('runPair').onclick=async()=>{
  if(isLive()||camBusy)return;
  stopBenchmark();pause();
  const ticket=benchmark={pair:true};
- $('runPair').textContent='中止';$('pairResults').hidden=true;
+ putText($('runPair'),'中止');$('pairResults').hidden=true;
  const data=[];
  try{
   const ctx=makeSurface().getContext('2d',{willReadFrequently:true});
@@ -1371,7 +1944,7 @@ $('runPair').onclick=async()=>{
    for(let j=0;j<90;j++){
     if(benchmark!==ticket)return;
     if(j%2===0){
-     $('pairProgress').textContent=(variant*90+j)+' / 270';
+     putText($('pairProgress'),(variant*90+j)+' / 270');
      await new Promise(requestAnimationFrame);
      if(benchmark!==ticket)return
     }
@@ -1386,7 +1959,7 @@ $('runPair').onclick=async()=>{
    data.push(rows);
   }
   const target=$('pairLines');target.replaceChildren();
-  function cell(x,header){const el=document.createElement(header?'b':'span');el.textContent=x;target.append(el)}
+  function cell(x,header){const el=document.createElement(header?'b':'span');putText(el,x);target.append(el)}
   for(const name of ['場面','対策前','対策後','対策後の右折不明'])cell(name,true);
   for(const [id,rows] of data.entries()){
    const windowRows=rows.slice(30,60);
@@ -1394,9 +1967,9 @@ $('runPair').onclick=async()=>{
    for(const column of [6,9])cell(windowRows.filter(r=>r[column]==='青矢印').length+' / 30');
    cell(windowRows.filter(r=>r[9]==='不明').length+' / 30');
   }
-  pairData=data;$('pairProgress').textContent='計測完了　270 / 270';$('pairResults').hidden=false;
- }catch{$('pairProgress').textContent='計測を中断しました。'}
- finally{if(benchmark===ticket){benchmark=null;$('runPair').textContent='3場面を再計測'}}
+  pairData=data;putText($('pairProgress'),'計測完了　270 / 270');$('pairResults').hidden=false;
+ }catch{putText($('pairProgress'),'計測を中断しました。')}
+ finally{if(benchmark===ticket){benchmark=null;putText($('runPair'),'3場面を再計測')}}
 };
 $('pairCsv').onclick=()=>{
  if(!pairData)return;
@@ -1418,16 +1991,16 @@ function drawHistory(){
  $('history').replaceChildren();const frag=document.createDocumentFragment();
  for(const a of logs.slice(-80).reverse()){
   let tr=document.createElement('tr');let cells=Array.from({length:8},()=>tr.insertCell());
-  cells[0].className='time';let b=document.createElement('button');b.textContent=fmt(a.time);b.disabled=isLive()||kind==='ended';b.onclick=()=>{if(!loaded||isLive())return;pause();if(method()!==a.method)flash('現在の判定方法で同じ場面を開きます。');jump(a.time,a.method==="自動"?null:a.rect);$('drop').scrollIntoView({block:'nearest'})};cells[0].append(b);
-  const dot=document.createElement('span');dot.className='spot';dot.style.setProperty('--col',tones[a.color]);cells[1].append(dot,document.createTextNode(names[a.color]));
-  a.values.forEach((v,i)=>cells[2+i].textContent=v);cells[5].textContent=secText(a.ms);cells[6].textContent=a.method+' / '+a.mode;cells[7].textContent=a.mark||'—';frag.append(tr);
+  cells[0].className='time';let b=document.createElement('button');putText(b,fmt(a.time));b.disabled=isLive()||kind==='ended';b.onclick=()=>{if(!loaded||isLive())return;pause();if(method()!==a.method)flash('現在の判定方法で同じ場面を開きます。');jump(a.time,a.method==="自動"?null:a.rect);$('drop').scrollIntoView({block:'nearest'})};cells[0].append(b);
+  const dot=document.createElement('span');dot.className='spot';dot.style.setProperty('--col',tones[a.color]);cells[1].append(dot,localizedNode(names[a.color]));
+  a.values.forEach((v,i)=>putText(cells[2+i],v));putText(cells[5],secText(a.ms));putText(cells[6],a.method+' / '+a.mode);putText(cells[7],a.mark||'—');frag.append(tr);
  }
- $('history').append(frag);$('count').textContent=logs.length+' 件';
- $('historyHint').textContent=(isLive()||kind==='ended'?'室内カメラの時刻は映像側の時刻です。録画開始位置とは異なります。入力切替前にCSVで保存してください。':logs.length>80?'表示は直近80件。CSVには保持中の全件を保存します。':'再生時刻から録画の場面へ戻れます。入力切替で履歴が消えます。')+(trimmed?' 最初の'+trimmed+'件は上限を超えました。':'');
+ $('history').append(frag);putText($('count'),logs.length+' 件');
+ putText($('historyHint'),(isLive()||kind==='ended'?'室内カメラの時刻は映像側の時刻です。録画開始位置とは異なります。入力切替前にCSVで保存してください。':logs.length>80?'表示は直近80件。CSVには保持中の全件を保存します。':'再生時刻から録画の場面へ戻れます。入力切替で履歴が消えます。')+(trimmed?' 最初の'+trimmed+'件は上限を超えました。':''));
  $('clear').disabled=$('csv').disabled=!logs.length;
 }
 function clearLog(){logs=[];trimmed=0;drawHistory()}
-function safeText(s){const str=String(s??'');return '"'+(/^[\s]*[=+\-@]/.test(str)?"'":"")+str.replaceAll('"','""')+'"'}
+function safeText(s){const str=String(uiText(s)??'');return '"'+(/^[\s]*[=+\-@]/.test(str)?"'":"")+str.replaceAll('"','""')+'"'}
 function save(blob,name){
  const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
 }
@@ -1467,22 +2040,22 @@ function resetVote(start=null){
 }
 function feedback(v,mode,remember=false){
  latest=v;latestMode=mode;compareRows(v,mode);updatePair(v,mode);
- $('lamp').className='lamp '+v.color;$('color').textContent=v.color==='none'?'不明':names[v.color]+'信号';
- $('stability').textContent=mode;$('stability').className='tag'+(v.color==='none'?' warn':'');
+ $('lamp').className='lamp '+v.color;putText($('color'),v.color==='none'?'不明':names[v.color]+'信号');
+ putText($('stability'),mode);$('stability').className='tag'+(v.color==='none'?' warn':'');
  let dirs=directionsOf(v);
  dirKeys.forEach((d,i)=>{
-  const item=$('dir'+d);item.dataset.c=dirs[i];item.setAttribute('aria-label',byDir[d]+' '+dirs[i]);
-  $('out'+d).textContent=dirs[i];
+  const item=$('dir'+d);item.dataset.c=dirs[i];setAria(item,byDir[d]+' '+dirs[i]);
+  putText($('out'+d),dirs[i]);
  });
- $('arCount').textContent=v.color==='none'?'未確認':v.dirs.length?'青矢印 '+v.dirs.length+'方向':v.complete?'青矢印なし':'下段未確認';
- $('summary').textContent=v.color==='none'?(mode==='確認中'?'連続するコマを照合中':'方向を特定できません'):dirKeys.map((d,i)=>byDir[d]+' '+dirs[i]).join(' ／ ');
- $('reason').textContent=mode==='1コマ'&&v.complete?'1コマだけの参考値です。矢印の一時的な写り欠けと消灯は区別できません。':v.reason||(v.complete?'丸い灯火と下段3灯の見え方から推定。自車に対応する信号かは判断できません。':'判読できない方向は不明です。自車線の特定は行いません。');
+ putText($('arCount'),v.color==='none'?'未確認':v.dirs.length?'青矢印 '+v.dirs.length+'方向':v.complete?'青矢印なし':'下段未確認');
+ putText($('summary'),v.color==='none'?(mode==='確認中'?'連続するコマを照合中':'方向を特定できません'):dirKeys.map((d,i)=>byDir[d]+' '+dirs[i]).join(' ／ '));
+ putText($('reason'),mode==='1コマ'&&v.complete?'1コマだけの参考値です。矢印の一時的な写り欠けと消灯は区別できません。':v.reason||(v.complete?'丸い灯火と下段3灯の見え方から推定。自車に対応する信号かは判断できません。':'判読できない方向は不明です。自車線の特定は行いません。'));
  const waitElapsed=running&&zeroTime!=null&&elapsed==null?performance.now()-zeroTime:0;
  const over=elapsed===null?waitElapsed>1000:elapsed>1000;
- $('delayName').textContent=mode==='1コマ'?'参考値':(elapsed!==null?'照合幅':v.color!=='none'?'一部':waitElapsed>1000?'探索中':'目標');
- $('delay').textContent=mode==='1コマ'?'静止':elapsed!==null?secText(elapsed):v.color!=='none'?'保留':waitElapsed>1000?'1秒超':'1秒以内';
+ putText($('delayName'),mode==='1コマ'?'参考値':(elapsed!==null?'照合幅':v.color!=='none'?'一部':waitElapsed>1000?'探索中':'目標'));
+ putText($('delay'),mode==='1コマ'?'静止':elapsed!==null?secText(elapsed):v.color!=='none'?'保留':waitElapsed>1000?'1秒超':'1秒以内');
  $('latency').classList.toggle('late',over);
- $('clockHelp').textContent=firstReady!==null?(isLive()?'映像開始':'再生開始')+'から最初の3方向表示まで '+secText(firstReady)+'（実測）':(mode==='1コマ'?'再生すると、位置と点灯の一致にかかった時間を計測します。':'外部APIなし · 読めない場合は1秒を超えても保留');
+ putText($('clockHelp'),firstReady!==null?(isLive()?'映像開始':'再生開始')+'から最初の3方向表示まで '+secText(firstReady)+'（実測）':(mode==='1コマ'?'再生すると、位置と点灯の一致にかかった時間を計測します。':'外部APIなし · 読めない場合は1秒を超えても保留'));
  for(const el of $('reviews').children)el.disabled=isLive()||!loaded||['読込中','確認中','指定待ち'].includes(mode);
  if(remember&&!['読込中','指定待ち'].includes(mode))logResult('');
 }
@@ -1548,10 +2121,10 @@ function decide(input,still,remember,started){
  paint();timing();feedback(v,mode,remember);
 }
 function timing(){
- $('pos').textContent=fmt(t);$('duration').textContent=kind==='image'?'静止画':(total?' / '+fmt(total,false):'');
+ putText($('pos'),fmt(t));putText($('duration'),kind==='image'?'静止画':(total?' / '+fmt(total,false):''));
  $('seek').max=total||1;$('seek').value=t;
- const flag=running?'一時停止':'再生';if($('playPause').getAttribute('aria-label')!==flag){
-  $('playPause').innerHTML='<svg><use href="#'+(running?'pause':'play')+'"/></svg>';$('playPause').setAttribute('aria-label',flag)
+ const flag=running?'一時停止':'再生';if($('playPause').getAttribute('aria-label')!==uiText(flag)){
+  $('playPause').innerHTML='<svg><use href="#'+(running?'pause':'play')+'"/></svg>';setAria($('playPause'),flag)
  }
  const live=isLive();
  for(const b of $('cases').children)b.disabled=live||camBusy;
@@ -1561,12 +2134,12 @@ function timing(){
  for(const b of $('pairCases').children)b.disabled=live||camBusy;
  $('player').hidden=live;$('liveTools').hidden=!live;
  $('playPause').disabled=!loaded||kind==='image'||live;$('snap').disabled=!loaded;$('reset').disabled=auto&&!model||!loaded||live;
- $('reset').textContent=model?'簡易・自動へ':'自動に戻す';
- $('region').textContent=(st.strict?'追加保留 · ':'')+(auto&&conflicts.block?'複数・保留':auto?(boxes.length>1?'複数・保留':rectUse?'自動検出':'自動探索中'):'指定枠');
- $('mode').textContent=live?'室内カメラ':kind==='demo'?'合成映像':model?'解析JSON':kind==='image'?'写真':'録画';
- $('hint').textContent=live?'全画面から自動探索':auto?'ドラッグで手動指定':'ドラッグで枠を変更';
+ putText($('reset'),model?'簡易・自動へ':'自動に戻す');
+ putText($('region'),(st.strict?'追加保留 · ':'')+(auto&&conflicts.block?'複数・保留':auto?(boxes.length>1?'複数・保留':rectUse?'自動検出':'自動探索中'):'指定枠'));
+ putText($('mode'),live?'室内カメラ':kind==='demo'?'合成映像':model?'解析JSON':kind==='image'?'写真':'録画');
+ putText($('hint'),live?'全画面から自動探索':auto?'ドラッグで手動指定':'ドラッグで枠を変更');
  $('import').disabled=!loaded||kind!=='video'||!file||model!==null;$('unload').hidden=!model;
- $('modelLabel').textContent=model?'対象の灯器をドラッグで囲みます。':kind==='video'&&file?'同じ動画の解析JSONを選べます。':'先に動画を開いてください。';
+ putText($('modelLabel'),model?'対象の灯器をドラッグで囲みます。':kind==='video'&&file?'同じ動画の解析JSONを選べます。':'先に動画を開いてください。');
  for(const id of ['open','record','help','showDemo'])$(id).disabled=live||camBusy;
  for(const b of [...$('routeList').children,...$('weatherList').children])b.disabled=live||camBusy;
  $('showDemo').hidden=kind==='demo'&&route<0;
@@ -1662,20 +2235,20 @@ function release(){
 function sample(next=-1,variant=null){
  if(isLive())return;
  release();kind='demo';route=next;pairMode=variant;loaded=true;total=route<0?fullLen:routeLength;frameSize(DW,DH);
- $('srcKind').textContent=route<0?'基本デモ · 合成映像':inWeather()?'視界テスト · 合成映像':'接近デモ · 合成映像';
- $('srcName').textContent=route<0?'信号機を自動で探す':inWeather()?conditions[weather][0]:isPair()?pairLabels[pairMode]:routes[route][0]+(route===4?'':'交差点');
+ putText($('srcKind'),route<0?'基本デモ · 合成映像':inWeather()?'視界テスト · 合成映像':'接近デモ · 合成映像');
+ putText($('srcName'),route<0?'信号機を自動で探す':inWeather()?conditions[weather][0]:isPair()?pairLabels[pairMode]:routes[route][0]+(route===4?'':'交差点'));
  $('overlay').hidden=true;$('strip').hidden=false;paintRouteLabel();
  play();if(route<0)stopAt=.55;
 }
-function beforeSwitch(){if(isLive()||camBusy)return false;pause();return !logs.some(a=>a.mark)||confirm('目視を記録した履歴が消えます。映像を切り替えますか？')}
+function beforeSwitch(){if(isLive()||camBusy)return false;pause();return !logs.some(a=>a.mark)||confirm(uiText('目視を記録した履歴が消えます。映像を切り替えますか？'))}
 function revealPlayer(){
  if($('drop').getBoundingClientRect().top<0)$('srcName').scrollIntoView({block:'start',behavior:'instant'});
 }
 function paintRouteLabel(){
  weatherLabel();
  [...$('routeList').children].forEach((b,i)=>{b.classList.toggle('active',i===route);b.setAttribute('aria-pressed',''+(i===route))});
- const q=routes[route];$('caseDetails').textContent=q?q[1]+'　'+q[3]:'いずれかを選ぶと、遠くの灯器が近づく映像を自動で再生します。';
- $('caseSource').textContent=q&&q[4]?'道路の特徴 ↗':'出典・日本損害保険協会 2025年版 ↗';
+ const q=routes[route];putText($('caseDetails'),q?q[1]+'　'+q[3]:'いずれかを選ぶと、遠くの灯器が近づく映像を自動で再生します。');
+ putText($('caseSource'),q&&q[4]?'道路の特徴 ↗':'出典・日本損害保険協会 2025年版 ↗');
  $('caseSource').href=accBase+((q&&q[4])||'index')+'.html';
  if(q||inWeather())for(const b of $('tabs').children){b.classList.remove('active');b.setAttribute('aria-pressed','false')}
 }
@@ -1689,8 +2262,8 @@ function openMedia(f,fromCam=false){
  if(isLive()||camBusy||!f||!fromCam&&!beforeSwitch())return;
  release();paintRouteLabel();file=f;kind=f.type.startsWith('image/')||/\.(jpe?g|png|webp)$/i.test(f.name)?'image':'video';
  const tag=version;sourceURL=URL.createObjectURL(f);
- $('srcKind').textContent=kind==='image'?'画像':fromCam?'試し撮り':'録画映像';$('srcName').textContent=f.name;$('overlay').hidden=false;$('overText').textContent='読み込み中…';timing();
- function fail(){if(tag!==version)return;pause();loaded=false;$('overlay').hidden=false;$('overText').textContent='読み込めませんでした。H.264形式のMP4や、JPEG・PNG画像で試してください。';feedback(unknown('ファイルを確認してください。'),'読込中');timing()}
+ putText($('srcKind'),kind==='image'?'画像':fromCam?'試し撮り':'録画映像');$('srcName').textContent=f.name;$('overlay').hidden=false;putText($('overText'),'読み込み中…');timing();
+ function fail(){if(tag!==version)return;pause();loaded=false;$('overlay').hidden=false;putText($('overText'),'読み込めませんでした。H.264形式のMP4や、JPEG・PNG画像で試してください。');feedback(unknown('ファイルを確認してください。'),'読込中');timing()}
  if(kind==='image'){
   let im=new Image();im.onload=()=>{if(tag!==version)return;frameSize(im.naturalWidth,im.naturalHeight);sc.drawImage(im,0,0,source.width,source.height);loaded=true;$('overlay').hidden=true;processFrame()};im.onerror=fail;im.src=sourceURL;
  }else{
@@ -1723,9 +2296,9 @@ $('showDemo').onclick=$('backDemo').onclick=()=>{if(beforeSwitch())sample()};
 $('playPause').onclick=()=>running?pause(true):play();$('seek').oninput=e=>jump(+e.target.value);
 $('prev').onclick=()=>jump(t-.2);$('next').onclick=()=>jump(t+.2);
 $('snap').onclick=()=>{if(!isLive())pause(true);display.toBlob(b=>{if(b)save(b,'SignalReview_'+Math.round(t*1000)+'ms.png')},'image/png')};
-$('clear').onclick=()=>{pause();if(confirm('この映像の判定履歴を消しますか？'))clearLog()};
+$('clear').onclick=()=>{pause();if(confirm(uiText('この映像の判定履歴を消しますか？')))clearLog()};
 $('csv').onclick=()=>{pause();csv()};
-for(const b of $('reviews').children)b.onclick=()=>{pause();logResult(b.textContent);flash('目視結果「'+b.textContent+'」を記録しました。')};
+for(const b of $('reviews').children)b.onclick=()=>{pause();const mark=originalText.get(b.firstChild)??b.textContent;logResult(mark);flash('目視結果「'+mark+'」を記録しました。')};
 for(const [i,[txt,c]] of demoCases.entries()){
  let b=document.createElement('button'),a=document.createElement('span');a.className='spot';a.style.setProperty('--col',tones[c]||'#8294a2');b.append(a,document.createTextNode(txt));b.onclick=()=>{if(route>=0){if(!beforeSwitch())return;sample()}jump(i*secLen,null);play();stopAt=i*secLen+.55;revealPlayer()};$('tabs').append(b);
 }
@@ -1744,8 +2317,8 @@ function finishPreview(){
  stopSources();V.onerror=V.onloadeddata=null;V.pause();V.removeAttribute('src');V.load();
  $('backDemo').hidden=false;kind='ended';loaded=false;resetVote();boxes=[];rectUse=null;drag=null;
  pen.clearRect(0,0,display.width,display.height);sc.clearRect(0,0,source.width,source.height);
- $('overlay').hidden=false;$('overText').textContent='カメラを終了しました。履歴はCSVで保存できます。';
- $('srcName').textContent='カメラ停止中';timing();feedback(unknown('終了しました。'),'停止中');
+ $('overlay').hidden=false;putText($('overText'),'カメラを終了しました。履歴はCSVで保存できます。');
+ putText($('srcName'),'カメラ停止中');timing();feedback(unknown('終了しました。'),'停止中');
 }
 function endCamera(){finishPreview()}
 function cancelSetup(){liveEpoch++;camBusy=false;$('camBox').close();timing()}
@@ -1753,21 +2326,21 @@ $('record').onclick=()=>{
  if(!beforeSwitch())return;
  const able=!!navigator.mediaDevices?.getUserMedia;
  $('camAction').disabled=!able;
- $('cameraStatus').textContent=able?'開始後はブラウザのカメラ許可を確認してください。':'この環境ではカメラが利用できません。HTTPSの公開版か録画ファイルでお試しください。';
+ putText($('cameraStatus'),able?'開始後はブラウザのカメラ許可を確認してください。':'この環境ではカメラが利用できません。HTTPSの公開版か録画ファイルでお試しください。');
  $('camBox').showModal();
 };
 $('camExit').onclick=cancelSetup;$('camBox').oncancel=e=>{e.preventDefault();cancelSetup()};
 $('camAction').onclick=async()=>{
  const id=++liveEpoch;camBusy=true;$('camAction').disabled=true;
- $('cameraStatus').textContent='カメラの許可を待っています。';
+ putText($('cameraStatus'),'カメラの許可を待っています。');
  let src;
  try{
   src=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}},audio:false});
   if(id!==liveEpoch||document.hidden){src.getTracks().forEach(x=>x.stop());return}
   camBusy=false;$('camBox').close();release();kind='live';stream=src;
-  $('srcName').textContent='自動検出中';$('srcKind').textContent='室内カメラ';$('overlay').hidden=false;$('overText').textContent='カメラを起動中…';$('backDemo').hidden=true;
-  $('recordNow').disabled=typeof MediaRecorder==='undefined'||!!rec;$('recordNow').textContent='録画';$('recordNow').classList.remove('danger');
-  $('camStatus').textContent=$('recordNow').disabled?'録画非対応':'録画なし';timing();paintRouteLabel();
+  putText($('srcName'),'自動検出中');putText($('srcKind'),'室内カメラ');$('overlay').hidden=false;putText($('overText'),'カメラを起動中…');$('backDemo').hidden=true;
+  $('recordNow').disabled=typeof MediaRecorder==='undefined'||!!rec;putText($('recordNow'),'録画');$('recordNow').classList.remove('danger');
+  putText($('camStatus'),$('recordNow').disabled?'録画非対応':'録画なし');timing();paintRouteLabel();
   const fail=()=>{if(id===liveEpoch&&isLive()){endCamera();flash('カメラの映像を受信できませんでした。')}};
   src.getVideoTracks()[0].onended=fail;V.onerror=fail;
   setupClock=setTimeout(fail,9000);
@@ -1777,13 +2350,13 @@ $('camAction').onclick=async()=>{
   if(id!==liveEpoch)return;
   if(isLive()){endCamera();flash('カメラを再生できませんでした。');return}
   if(src)src.getTracks().forEach(x=>x.stop());
-  camBusy=false;$('cameraStatus').textContent='カメラが使えません。ブラウザの許可や他のアプリで使用中でないか確認してください。';$('camAction').disabled=false
+  camBusy=false;putText($('cameraStatus'),'カメラが使えません。ブラウザの許可や他のアプリで使用中でないか確認してください。');$('camAction').disabled=false
  }
 };
 $('endLive').onclick=endCamera;
 function stopRec(){
  clearInterval(recClock);
- if(rec&&rec.state!=='inactive'){rec.stop();$('recordNow').disabled=true;$('camStatus').textContent='保存を準備中'}
+ if(rec&&rec.state!=='inactive'){rec.stop();$('recordNow').disabled=true;putText($('camStatus'),'保存を準備中')}
 }
 $('recordNow').onclick=()=>{
  if(!isLive()||!stream||!loaded)return;
@@ -1795,7 +2368,7 @@ $('recordNow').onclick=()=>{
   r.onerror=()=>{failed=true;stopRec();flash('録画に失敗しました。')};
   r.onstop=()=>{
    clearInterval(recClock);rec=null;
-   $('recordNow').disabled=false;$('recordNow').textContent='録画';$('recordNow').classList.remove('danger');$('camStatus').textContent='録画なし';
+   $('recordNow').disabled=false;putText($('recordNow'),'録画');$('recordNow').classList.remove('danger');putText($('camStatus'),'録画なし');
    if(failed||!pieces.length){flash('動画を保存できませんでした。');return}
    let ext=r.mimeType.includes('mp4')?'mp4':'webm';
    const blob=new Blob(pieces,{type:r.mimeType||'video/'+ext});
@@ -1803,8 +2376,8 @@ $('recordNow').onclick=()=>{
    recordURL=URL.createObjectURL(blob);$('saveMovie').href=recordURL;$('saveMovie').download='SignalReview_'+Date.now()+'.'+ext;
    $('recordFile').hidden=false;flash('録画を停止しました。「動画を保存」で端末に保存できます。');
   };
-  r.start(500);rec=r;recTime=performance.now();$('recordNow').classList.add('danger');$('recordNow').textContent='録画停止';
-  const tick=()=>{let n=(performance.now()-recTime)/1000;$('camStatus').textContent=fmt(n,false)+' / 01:00';if(n>=60)stopRec()};
+  r.start(500);rec=r;recTime=performance.now();$('recordNow').classList.add('danger');putText($('recordNow'),'録画停止');
+  const tick=()=>{let n=(performance.now()-recTime)/1000;putText($('camStatus'),fmt(n,false)+' / 01:00');if(n>=60)stopRec()};
   recClock=setInterval(tick,160);tick();
  }catch(e){rec=null;flash('録画はこの環境で利用できません。')}
 };
@@ -1873,5 +2446,9 @@ $('json').onchange=async e=>{
 };
 $('unload').onclick=()=>{pause();resetVote();model=null;auto=true;manual=null;processFrame()};
 
+for(const button of document.querySelectorAll('#languages button')){
+ button.addEventListener('click',()=>switchLanguage(button.dataset.lang,true))
+}
+switchLanguage(startLanguage());
 sample();
 </script></body></html>
