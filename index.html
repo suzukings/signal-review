@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data: blob:; media-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>信号レビュー｜映像の検証</title>
+<style>
+:root{--ink:#15293a;--sub:#53677a;--muted:#748597;--line:#dbe3e9;--sea:#006a60;--ice:#e5f7f2;--bg:#f2f5f7;--white:#fff;--nav:#122838;--red:#c63237;--yellow:#925600;--green:#007768;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;letter-spacing:.015em}
+h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:750;letter-spacing:.06em}h2{font-size:16px;letter-spacing:.04em}h3{font-size:13px}small,.sml{font-size:12px}button,select{font:inherit;color:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid #d1dbe2;border-radius:9px;min-height:40px;padding:8px 15px;font-size:13px;display:inline-flex;justify-content:center;gap:7px;align-items:center;transition:background-color .12s}button:not(:disabled):hover,select:hover{background:#f0f6f8;border-color:#9cb5bf}button.primary{background:var(--sea);color:white;border-color:transparent}button.primary:hover:not(:disabled){background:#00564f}button:disabled{cursor:default;opacity:.43}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #46b8bb;outline-offset:3px}
+button svg,.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+[hidden]{display:none!important}.frame{max-width:1256px;margin:0 auto;padding:0 30px}.flex,.between,.brand{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.heading{background:white;border-bottom:1px solid var(--line)}.heading .frame{min-height:75px}.brand{gap:12px}.logo{height:35px;width:53px}.meta,.sub{color:var(--sub);font-size:13px}.meta{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.105em}.off{color:var(--sea);font-weight:650;font-size:13px}.off:before,.led:before{content:"";width:7px;height:7px;border-radius:50%;display:inline-block;background:#138b78;margin-right:8px;vertical-align:2px}.tag{display:inline-block;line-height:1.4;background:#eff3f6;color:var(--sub);font-size:12px;border-radius:6px;padding:5px 9px;font-weight:600}.warn{background:#fff4d9;color:#724916}.safety{padding:15px 0 14px;font-size:13px;color:#684d1a;gap:7px}.safety b{font-weight:750}.safety svg{color:#966400}.source{gap:13px;margin-bottom:15px}.source .actions{flex-wrap:wrap;gap:8px}.label{min-width:0}.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:20px;letter-spacing:.01em}.cap{font-size:12px;font-weight:600;color:var(--sub)}.small{font-size:12px!important;padding:5px 10px!important;min-height:33px!important}.ghost{background:transparent;border-color:transparent;padding:5px;min-height:32px}.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(320px,1fr);gap:18px;align-items:stretch}.panel{border-radius:16px;border:1px solid var(--line);background:#fff;overflow:hidden;box-shadow:0 2px 4px #18334504;min-width:0}.screen{background:#102334;color:#fff;align-self:stretch;display:flex;flex-direction:column;border-color:#102334;position:relative}.stage{position:relative;min-width:0;flex:1;display:grid;align-content:center;justify-items:center;background:#0b1925;overflow:hidden}.stage.drop{outline:4px solid #42ebbd;outline-offset:-6px}.view{width:100%;position:relative;display:flex;justify-content:center;align-items:center;container-type:inline-size}
+canvas{display:block;width:100%;height:auto;max-height:530px;object-fit:contain;cursor:crosshair;touch-action:none}#scene{width:auto;height:auto;max-width:100%}.ribbon{pointer-events:none;position:absolute;left:16px;top:15px;display:flex;gap:6px;flex-wrap:wrap}.ribbon span{padding:5px 9px;background:#0e2133dc;font-size:12px;border-radius:6px;color:#fff;font-weight:600}.overlay{display:flex;justify-content:center;flex-direction:column;align-items:center;gap:12px;background:#102334ea;text-align:center;position:absolute;inset:0;padding:18px;z-index:3;font-size:14px}.overlay button{color:var(--ink)}.player{display:flex;align-items:center;padding:13px 16px;gap:12px;background:var(--nav)}.player button,.screenbar button{border:0;color:#fff;background:#ffffff13;min-height:34px;min-width:36px;padding:7px 10px}.player button:hover:not(:disabled),.screenbar button:hover:not(:disabled){background:#ffffff28}.player button svg{width:19px;height:19px}.clock{font:500 13px/1.4 ui-monospace,Menlo,monospace;color:#e6f0f4;white-space:nowrap}.player input{width:70px;flex:1;accent-color:#56d6b5;margin:0;cursor:pointer;min-height:30px}.screenbar{padding:0 16px 13px;background:var(--nav);font-size:12px;color:#cfdae2}.screenbar button{color:#e6f0f4}.screenbar .flex{gap:5px}.readout{display:flex;flex-direction:column;padding:21px 22px;gap:15px}.line{border-top:1px solid var(--line);padding-top:14px}.lamp{display:flex;align-items:center;gap:17px;min-height:70px}.dot{width:54px;height:54px;border-radius:50%;background:var(--main,#adb8bf);border:5px solid white;box-shadow:0 0 0 1px #ccd9df;flex:none}
+.lamp.red{--main:#ed4847}.lamp.green{--main:#009982}.lamp.yellow{--main:#f9af12}.colorName{font-size:33px;font-weight:760;line-height:1.25;letter-spacing:.03em}.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}.direction{background:#f4f6f8;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px;border:1px solid transparent;color:#71808f;font-size:13px;font-weight:650}.direction svg{height:36px;width:36px;stroke:currentColor;stroke-width:3.4;fill:none;opacity:.55}.dirOn svg{opacity:1}.dirOn{background:var(--ice);border-color:#88d4bd;color:#006252}.summary{line-height:1.5;font-size:15px;font-weight:700;margin-block:9px 1px;min-height:23px}.status{border-radius:10px;background:#f4f7f8;padding:13px 14px;min-height:65px;color:var(--sub);font-size:13px;line-height:1.65}.review{margin-top:auto}.review .flex{gap:7px;margin-top:8px}.review button{flex:1;padding:7px 5px;min-height:35px}.review .mark{color:var(--sea)}
+.strip,.history,.guide{margin-top:17px;padding:18px 21px}.tabs{margin-top:13px;display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-width:55px;min-height:37px;flex-grow:1;font-variant-numeric:tabular-nums;padding:6px 12px;gap:7px}.tabs .active{border-color:var(--sea);color:var(--sea);background:#e9f8f4;box-shadow:0 0 0 1px var(--sea)}.spot{width:9px;height:9px;border-radius:50%;background:var(--col);display:inline-block}
+.history{margin-bottom:0}.history .tag{font-variant-numeric:tabular-nums}.histWrap{max-height:296px;overflow:auto;border-radius:8px;margin-top:13px;border:1px solid var(--line)}table{width:100%;min-width:610px;border-collapse:separate;border-spacing:0;font-size:13px;text-align:left}th,td{padding:9px 14px;border-bottom:1px solid #e8edf1;vertical-align:middle}th{background:#f3f6f8;position:sticky;top:0;font-size:12px;z-index:1;color:var(--sub);white-space:nowrap}tr:last-child td{border:0}td.time{font:500 13px/1.4 ui-monospace,Menlo,monospace;white-space:nowrap}td button{font:inherit;min-height:24px;padding:2px 0;border:0;color:var(--sea);text-decoration:underline;text-underline-offset:3px}td .spot{margin-right:7px}.guide{margin-bottom:28px}.guide p,.guide li{font-size:13px;color:var(--sub);line-height:1.8}.guide summary{cursor:pointer;font-weight:700;font-size:14px}ol{padding-left:21px}li{margin-bottom:9px}.dialog{width:min(92vw,550px);max-height:88vh;border:0;color:var(--ink);box-shadow:0 15px 80px #051b2730;border-radius:18px;padding:25px}.dialog::backdrop{background:#091d2c99}.dialog p,.dialog li{font-size:14px;line-height:1.8}.dialog p{color:var(--sub);margin:10px 0}.dialog .between{flex-wrap:wrap}.dialog video{display:block;width:100%;max-height:43vh;background:var(--nav);border-radius:10px}.toast{position:fixed;z-index:20;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#102334;color:white;padding:13px 20px;border-radius:10px;box-shadow:0 8px 22px #12283825;font-size:14px}.danger{background:#b92836!important;color:white!important}.end{padding:18px 0 30px;color:#5b7082;line-height:1.6;font-size:12px}.recordFile{padding:10px 12px;margin-bottom:13px;background:#e1f5ee;border-radius:9px;color:#095246;font-size:13px}.recordFile a{color:inherit;font-weight:700}
+@media(max-width:1000px){.frame{padding:0 20px}.grid{gap:13px;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr)}.readout{padding:17px;gap:12px}.player{gap:8px;padding:11px}.screenbar{padding:0 11px 11px}.screenbar .helper{max-width:56%}.source .actions button{padding:7px 10px}.clock{font-size:12px}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.heading .frame{min-height:64px}.frame{padding:0 16px}.readout{display:grid;grid-template-columns:1fr 1.55fr;gap:12px 16px}.readout>header,.readout>.status,.readout>.review{grid-column:1/-1}.readout .lamp{display:flex;flex-direction:column;justify-content:center;gap:8px;border-right:1px solid var(--line);padding-right:12px;text-align:center}.readout .directionBox{padding-top:0;border:none}.readout .direction{padding:6px 3px}.summary{font-size:14px}.review{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.review .flex{margin:0;flex:1;min-width:210px}.status{min-height:0}.source{flex-wrap:wrap;gap:9px}.source .actions{flex:1 0 auto;justify-content:flex-end}.source .label{max-width:100%}#scene{max-height:460px}.strip,.history,.guide{padding:16px}.name{font-size:18px}}
+@media(max-width:580px){.frame{padding:0 12px}.heading .meta{display:none}.name{font-size:16px}.heading .frame{min-height:56px}h1{font-size:17px}.logo{width:42px}.brand{gap:8px}.heading .off{font-size:11px}.heading button{min-height:30px;padding:5px 7px;font-size:12px}.heading .flex{gap:6px}.safety{font-size:12px;align-items:flex-start;padding:11px 0;line-height:1.5}.safety svg{margin-top:1px}.source .actions{width:100%;gap:6px;justify-content:stretch}.source .actions button{flex:1;min-height:38px;font-size:12px;gap:5px;padding:6px}.actions button svg{width:15px}.source .label{display:flex;align-items:baseline;gap:9px;flex-direction:row-reverse;justify-content:flex-end;width:100%}.source .label .cap{font-size:11px;white-space:nowrap}.source{margin-bottom:10px}.panel{border-radius:12px}.player .jump{display:none}.player{gap:8px;padding:8px 11px}.player input{min-width:36px}.player button{padding:5px;min-height:32px}.screenbar{font-size:11px}.screenbar .helper{max-width:56%}.ribbon{left:9px;top:8px}.ribbon span{font-size:10px;padding:3px 6px}.readout{padding:13px;gap:10px}.readout .direction{font-size:11px;padding:6px 0}.direction svg{width:29px;height:29px}.directions{gap:5px;margin-top:7px}.dot{width:42px;height:42px}.colorName{font-size:25px}.status{font-size:12px;padding:10px}.readout .summary{font-size:13px}.review .cap{font-size:11px}.strip,.history,.guide{margin-top:12px;padding:13px}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tabs button{font-size:12px;padding:6px 3px;gap:4px}.strip .sub{font-size:11px}.history .between{flex-wrap:wrap;gap:7px}.history .flex{gap:6px}.history .sub{font-size:12px}.history button{font-size:12px}.dialog{padding:17px}.status,.sub,.cap{overflow-wrap:anywhere}}
+@media(max-width:360px){.heading .off{display:none}.source .actions button svg{display:none}.review .flex{min-width:100%}.tabs{grid-template-columns:repeat(2,1fr)}.screenbar .helper{display:none}.screenbar{justify-content:flex-end}.colorName{font-size:21px}}
+</style></head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+ <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5h6l3 3h9v11H3z"/><path d="M8 13h8m-4-3v6"/></symbol>
+ <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
+ <symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="warning" viewBox="0 0 24 24"><path d="M12 3 1.5 21h21L12 3zM12 10v4m0 3v.2"/></symbol>
+ <symbol id="arrow" viewBox="0 0 32 32"><path d="M16 28V5m-10 10L16 5l10 10"/></symbol>
+ </defs>
+</svg>
+<header class="heading"><div class="frame between">
+ <div class="brand"><svg class="logo" viewBox="0 0 54 34" aria-hidden="true"><rect x="0" y="3" width="54" height="28" rx="10" fill="#142e3e"/><circle cx="12" cy="17" r="5.3" fill="#48d6ac"/><circle cx="27" cy="17" r="5.3" fill="#ffd064"/><circle cx="42" cy="17" r="5.3" fill="#ff756e"/></svg><div><h1>信号レビュー</h1><div class="meta">SIGNAL REVIEW &nbsp; / &nbsp; 0.1</div></div></div>
+ <div class="flex"><span class="off">端末内処理</span><button id="help" class="small">使い方</button></div>
+</div></header>
+<main class="frame">
+ <div class="flex safety"><svg class="ic"><use href="#warning"/></svg><span><b>検証専用</b>　運転中は使わず、映像は安全な場所で確認してください。発進や進行の判断には使えません。</span></div>
+ <div class="between source"><div class="label"><div class="cap" id="srcKind">合成サンプル</div><div class="name" id="srcName">交差点の信号を確認</div></div>
+ <div class="flex actions"><button id="showDemo" hidden>サンプル</button><button id="record"><svg><use href="#camera"/></svg>試し撮り</button><button class="primary" id="open"><svg><use href="#folder"/></svg>映像を開く</button><input id="input" hidden type="file" accept="video/*,image/jpeg,image/png,image/webp,.mov,.mp4,.webm"></div></div>
+ <div id="recordFile" class="between recordFile" hidden><span>試し撮りの映像は一時保管中です。閉じる前に保存してください。</span><a id="saveMovie" download>動画を保存</a></div>
+ <div class="grid">
+  <section class="panel screen" aria-label="プレビュー">
+   <div class="stage" id="drop"><div class="view"><canvas id="scene" width="1280" height="720" aria-label="確認する映像。ドラッグで信号機の範囲を指定"></canvas></div>
+   <div class="ribbon"><span id="mode">合成映像</span><span id="region">範囲指定済み</span></div>
+   <div class="overlay" id="overlay" hidden><span id="overText">読み込み中</span><button id="backDemo">サンプルに戻る</button></div>
+   </div>
+   <div class="player"><button id="playPause" aria-label="再生"><svg><use href="#play"/></svg></button><button id="prev" class="jump" aria-label="0.2秒戻す">−0.2</button><input id="seek" aria-label="再生位置" min="0" max="27" step="0.01" value="0" type="range"><button id="next" class="jump" aria-label="0.2秒進む">+0.2</button><div class="clock"><span id="pos">00:00.0</span> <span style="color:#8fa4b5" id="duration">/ 00:27</span></div></div>
+   <div class="between screenbar"><div class="flex helper"><svg class="ic"><use href="#focus"/></svg><span id="hint">ドラッグで信号機を一つ囲む</span></div><div class="flex"><button class="small" id="reset">範囲解除</button><button class="small" id="snap">画像保存</button></div></div>
+  </section>
+  <section class="panel readout" aria-label="認識結果">
+   <header class="between"><h2>判定候補</h2><span id="stability" class="tag">静止画</span></header>
+   <div class="lamp" id="lamp"><div class="dot"></div><div><div class="cap">丸い信号</div><div id="color" class="colorName">不明</div></div></div>
+   <div class="line directionBox"><div class="between"><h3>青矢印</h3><span class="sml sub" id="arCount"></span></div>
+    <div class="directions">
+     <div class="direction" id="dirL"><svg style="transform:rotate(-90deg)" viewBox="0 0 32 32"><use href="#arrow"/></svg>左折</div>
+     <div class="direction" id="dirS"><svg viewBox="0 0 32 32"><use href="#arrow"/></svg>直進</div>
+     <div class="direction" id="dirR"><svg style="transform:rotate(90deg)" viewBox="0 0 32 32"><use href="#arrow"/></svg>右折</div>
+    </div>
+    <div id="summary" class="summary"></div>
+   </div>
+   <p class="status" id="reason"></p>
+   <div class="review line"><div class="cap">目視結果を記録</div><div class="flex" id="reviews"><button class="mark">一致</button><button>相違</button><button>見えない</button></div></div>
+  </section>
+ </div>
+ <section class="strip panel" id="strip"><div class="between"><h2>場面を選ぶ</h2><span class="sub">合成映像をその場で解析</span></div><div id="tabs" class="tabs"></div></section>
+ <section class="panel history">
+  <header class="between"><div class="flex"><h2>判定履歴</h2><span class="tag" id="count">0 件</span></div><div class="flex"><button class="small ghost" id="clear">履歴を消す</button><button class="small" id="csv"><svg><use href="#download"/></svg>CSV保存</button></div></header>
+  <p class="sub" style="margin-top:6px" id="historyHint">変化した時点と目視結果を記録します。時刻を選ぶとその場面に戻れます。</p>
+  <div class="histWrap"><table><thead><tr><th>映像時刻</th><th>丸い信号</th><th>青矢印</th><th>判定方法</th><th>目視</th></tr></thead><tbody id="history"></tbody></table></div>
+ </section>
+ <details class="guide panel"><summary>検証方法とファイルの扱い</summary><ol>
+  <li>「映像を開く」でパソコン内の動画・画像を選びます。動画は再生を止めて、丸い信号と下の矢印をまとめて一つの枠に収めてください。</li>
+  <li>画面の枠は固定です。信号機が移動したら囲み直します。新しい範囲での結果は区別して履歴に残ります。複数の信号をまとめて囲まないでください。</li>
+  <li>色と形を使った簡易処理です。自車に対応する信号は選べません。点灯を見落とすことがあります。画像保存には枠も含まれます。</li>
+  <li>サンプルは手順確認用の合成映像です。実際の道路での精度を示すものではありません。履歴はこの画面だけに保持し、映像を変えると消えます。</li>
+  <li>端末外への送信はありません。ご自身で保存した映像・画像・CSVの保管場所にご注意ください。</li>
+ </ol><div class="line"><h3>開発者向け · OpenLendaとの比較</h3><p style="margin:7px 0 10px">開発キットの補助プログラムで、同じ動画から作ったJSONを選択します。HTML単体ではAIモデルを実行しません。</p><div class="flex wrap"><button id="import" disabled>解析JSONを開く</button><button id="unload" hidden>簡易判定に戻す</button><input type="file" id="json" accept=".json" hidden><span class="sub" id="modelLabel">先に動画を開いてください。</span></div></div></details>
+ <footer class="end between"><span>端末内で処理　/　外部通信なし</span><span class="meta">OFFLINE &nbsp; V0.1</span></footer>
+</main>
+<dialog class="dialog" id="how"><h2>信号を見比べるには</h2><ol>
+<li><b>まず、赤＋右を試す</b><br>赤の丸と右矢印が別々に表示されます。「複数」では、枠で一つの信号機だけを囲んでください。</li>
+<li><b>手持ちの映像で試す</b><br>「映像を開く」から動画や写真を選びます。横型信号の丸と矢印を一緒にドラッグで囲むと、枠内の画素を確認します。タッチでも指定できます。</li>
+<li><b>記録を残す</b><br>見た結果と比べて「一致」「相違」「見えない」を押します。履歴はCSVに、現在の映像は画像として保存できます。</li></ol>
+<p>発進案内は行いません。撮影や再生は運転中に行わないでください。</p>
+<button class="primary" id="closeHelp">閉じる</button></dialog>
+<dialog class="dialog" id="camBox"><h2>室内での試し撮り</h2><p>カメラで最大60秒、音声なしで撮影します。録画を止めた後に解析できます。運転中は使用しないでください。</p><video id="preview" muted playsinline autoplay hidden></video><p id="cameraStatus">許可した映像はこの端末内だけで処理します。</p><div class="between"><button id="camExit">閉じる</button><button id="camAction" class="primary">カメラを準備</button></div></dialog>
+<video hidden playsinline muted preload="auto" id="video"></video>
+<div id="toast" role="status" class="toast" hidden></div>
+<script>
+'use strict';
+// 画像から得た候補と録画後の検証用データ形式。信号の意味や発進可否は出力しない。
+const names={red:'赤',green:'青',yellow:'黄',none:'不明'};
+const tones={red:'#e54747',green:'#0aa986',yellow:'#eeab12',none:'#91a1b1'};
+const arrows={L:'左折',S:'直進',R:'右折'};
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const unknown=(reason)=>({color:'none',dirs:[],reason,unresolved:true});
+const info=(color,dirs,reason='')=>({color,dirs:['L','S','R'].filter(d=>dirs.includes(d)),reason,unresolved:false});
+function arrowText(o){return o.unresolved?'不明':o.dirs.length?o.dirs.map(d=>arrows[d]).join('・'):'未検出'}
+function keyOf(o){return [o.color,o.dirs.join(''),o.unresolved,o.reason].join(':')}
+
+function classifyRGB(r,g,b){
+ const hi=Math.max(r,g,b),lo=Math.min(r,g,b),spread=hi-lo;
+ if(hi<96||spread<42||spread<hi*.285)return 0;
+ const hue=hi===r?60*((g-b)/spread):hi===g?120+60*(b-r)/spread:240+60*(r-g)/spread;
+ if(hue>=-26&&hue<=19||hue>=334)return 1;
+ if(hue>=28&&hue<=65)return 2;
+ if(hue>=97&&hue<=192&&g>r*1.2)return 3;
+ return 0;
+}
+const K=21;
+function templates(){
+ const result=[];
+ for(let dir of ['L','S','R'])for(let width of [.105,.175,.245])for(let style of [0,1,2]){
+  let one=[];
+  for(let row=0;row<K;row++)for(let col=0;col<K;col++){
+   let v=(col+.5)/K,u=(row+.5)/K;
+   if(dir==='R')[u,v]=[1-v,u];else if(dir==='L')[u,v]=[v,u];
+   let span=Math.abs(v-.5);
+   let mask=style===0?(u<=.60&&span<=u*.85+.035||u>.20&&span<=width):
+     style===1?(u<=.78&&Math.abs(span-u*.80+.06)<width*.93||u>.12&&span<=width*.8):
+     (u<=.73&&Math.abs(span-u*.86+.09)<width*1.25||u>.1&&span<=width);
+   one.push(+mask);
+  }result.push({dir,one});
+ }return result;
+}
+const pattern=templates();
+function arrowMatch(b,ids,W){
+ let obs=[],n=0;
+ for(let y=0;y<K;y++)for(let x=0;x<K;x++){
+  const px=b.x+Math.floor((x+.5)*b.w/K),py=b.y+Math.floor((y+.5)*b.h/K);
+  const ok=+(ids[py*W+px]===b.id);n+=ok;obs.push(ok);
+ }
+ const sums={L:0,R:0,S:0};
+ for(const t of pattern){
+  let intersect=0,expected=0;
+  for(let i=0;i<K*K;i++){expected+=t.one[i];intersect+=obs[i]*t.one[i]}
+  sums[t.dir]=Math.max(sums[t.dir],2*intersect/(n+expected||1));
+ }
+ const sorted=Object.keys(sums).sort((a,b)=>sums[b]-sums[a]);
+ const best=sums[sorted[0]];
+ return best>.68&&best-sums[sorted[1]]>.065?sorted[0]:null;
+}
+function components(img){
+ const {width:w,height:h,data}=img,N=w*h,mask=new Uint8Array(N),ids=new Int32Array(N),queue=new Int32Array(N);
+ for(let i=0,j=0;i<N;i++,j+=4)mask[i]=data[j+3]<165?0:classifyRGB(data[j],data[j+1],data[j+2]);
+ const results=[];let id=0;
+ for(let i=0;i<N;i++){
+  if(!mask[i]||ids[i])continue;
+  let k=mask[i],l=w,r=-1,t=h,b=-1,head=0,tail=1,lum=0;queue[0]=i;ids[i]=++id;
+  while(head<tail){
+   const p=queue[head++],y=(p/w)|0,x=p-y*w;
+   l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);
+   lum+=Math.max(data[4*p],data[4*p+1],data[4*p+2]);
+   for(let a=Math.max(0,y-1);a<=Math.min(h-1,y+1);a++){
+    for(let z=Math.max(0,x-1);z<=Math.min(w-1,x+1);z++){
+     const j=a*w+z;if(ids[j]||mask[j]!==k)continue;
+     ids[j]=id;queue[tail++]=j;
+    }
+   }
+  }
+  const u=r-l+1,v=b-t+1,fill=tail/(u*v),ratio=u/v;
+  if(Math.min(u,v)<5||ratio<.43||ratio>2.1||fill<.115||lum/tail<118)continue;
+  const c={id,x:l,y:t,w:u,h:v,cx:(l+r)/2,cy:(t+b)/2,d:(u+v)*.5,k,fill,cut:l===0||t===0||r===w-1||b===h-1};
+  // Compare the lit area with the surrounding casing to reject many bright backgrounds.
+  let dark=0,total=0;
+  for(let j=0;j<28;j++){
+   const angle=j*Math.PI/14,X=Math.round(c.cx+.68*u*Math.cos(angle)),Y=Math.round(c.cy+.68*v*Math.sin(angle));
+   if(X<0||X>=w||Y<0||Y>=h)continue;
+   const a=4*(Y*w+X);total++;
+   if((data[a]*.27+data[a+1]*.59+data[a+2]*.14)<Math.min(144,lum/tail*.62))dark++;
+  }
+  c.dark=dark/Math.max(1,total);
+  if(c.dark<.40)continue;
+  let inside=0;
+  for(let j=0;j<tail;j++){const p=queue[j],y=(p/w)|0,x=p-y*w;inside+=(((x-c.cx)/u)**2+((y-c.cy)/v)**2<=.265)}
+  c.circle=ratio>.70&&ratio<1.37&&fill>.60&&fill<.93&&inside/tail>.933;
+  if(k===3&&fill<.74&&Math.min(u,v)>=8)c.dir=arrowMatch(c,ids,w);
+  if(c.dir)c.circle=false;
+  results.push(c);
+  if(results.length>180)break;
+ }
+ return results;
+}
+function analyzePixels(img){
+ const B=components(img);
+ if(B.length>180)return unknown('発光物が多すぎます。対象を絞ってください。');
+ const bulbs=B.filter(c=>c.circle&&c.d>=8&&c.dark>=.55);
+ if(bulbs.length>1)return unknown('丸い灯火が複数あります。信号機を一つだけ囲んでください。');
+ if(!bulbs.length){
+  if(B.some(c=>c.dir))return unknown('矢印の候補だけが見えます。丸い信号と一緒に囲んでください。');
+  return unknown('点灯色を特定できません。暗さ、白飛び、灯火の大きさを確認してください。');
+ }
+ const base=bulbs[0],d=base.d, color=['','red','yellow','green'][base.k];
+ if(base.cut)return unknown('丸い灯火が枠に触れています。少し広めに囲んでください。');
+ const result=[];
+ function ambiguous(text){return {color,dirs:[],reason:text,unresolved:true}}
+ for(const c of B){
+  if(c.id===base.id)continue;
+  let dx=(c.cx-base.cx)/d,dy=(c.cy-base.cy)/d;
+  if(Math.abs(dx)>5.6||dy>3.1||dy<-.9||c.d/d<.26||c.d/d>1.8)continue;
+  if(c.k!==3){
+   if(c.d/d>.56&&c.fill>.43)return unknown('別の発光物があります。対象を絞ってください。');
+   continue;
+  }
+  if(dy<.46||c.cut||!c.dir||c.d/d<.32||c.d/d>1.32||c.circle||c.dark<.51)
+    return ambiguous('青い光の向きが不明です。矢印の縁まで映る場面で確認してください。');
+  if(result.some(a=>a.dir===c.dir||Math.abs(a.cy-c.cy)>d*.62))return ambiguous('矢印の候補が重なっています。方向は保留しました。');
+  result.push(c);
+ }
+ if(result.length&&color==='green')return unknown('青い丸と別の矢印候補が混在しています。信号機を絞ってください。');
+ return info(color,result.map(c=>c.dir));
+}
+// Moving footage requires consecutive observations. Disagreement clears the old result immediately.
+class Stable{
+ constructor(){this.clear()}
+ clear(){this.key='';this.count=0;this.ms=-Infinity}
+ push(v,ms){
+  const k=keyOf(v);
+  if(v.color==='none'){this.clear();return v}
+  if(k!==this.key||ms-this.ms>520||ms<this.ms){this.count=1;this.key=k}
+  else if(ms>this.ms+1)this.count++;
+  this.ms=ms;
+  if(this.count<3)return unknown('確認中。異なる3時点で候補が一致するまで待っています。');
+  return v;
+ }
+}
+// Fixed, diagrammatic test frames. Only the drawn pixel buffer goes to analyzePixels.
+const demoCases=[
+ ['赤＋右','red','R'],['赤＋左','red','L'],['赤＋直進','red','S'],
+ ['赤＋左・直進','red','LS'],['青','green',''],['黄','yellow',''],
+ ['赤','red',''],['複数','pair',''],['不明','none','']
+];
+const DW=1280,DH=720;
+function rect(ctx,x,y,w,h,col,rad=0){ctx.fillStyle=col;ctx.beginPath();if(rad)ctx.roundRect(x,y,w,h,rad);else ctx.rect(x,y,w,h);ctx.fill()}
+function ellipse(ctx,x,y,r,col,yr=r){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,r,yr,0,0,Math.PI*2);ctx.fill()}
+function poly(ctx,pts,col){ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);ctx.closePath();ctx.fill()}
+function line(ctx,x1,y1,x2,y2,col,w=1){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function background(){
+ const a=document.createElement('canvas');a.width=DW;a.height=DH;
+ const c=a.getContext('2d'),g=c.createLinearGradient(0,0,0,540);
+ g.addColorStop(0,'#79afcf');g.addColorStop(.64,'#c4dfeb');g.addColorStop(1,'#ffefd5');rect(c,0,0,DW,DH,g);
+ let seed=832;const random=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+ for(const [x,y,z] of [[90,255,1],[336,285,.54],[958,282,.8],[1270,218,1.4],[340,118,.22]]){
+  c.save();c.translate(x,y);c.scale(z,z);c.globalAlpha=.61;
+  c.beginPath();c.moveTo(-185,0);c.bezierCurveTo(-150,-19,-104,-4,-78,-32);c.bezierCurveTo(-53,-54,-23,-45,-21,-39);c.bezierCurveTo(24,-112,78,-69,94,-27);c.quadraticCurveTo(170,-22,194,1);c.fillStyle='#fff9ee';c.fill();c.restore();
+ }
+ for(let i=0;i<47;i++){const x=i*29,w=18+random()*72,h=32+random()*105;
+  rect(c,x,520-h,w,h,'#a8bdc8');rect(c,x,520-h,w*.18,h,'#93a8b6');
+  for(let y=530-h;y<503;y+=11)rect(c,x+w*.25,y,w*.66,4,'#bdcdd5');
+ }
+ function tower(x,y,w,col,shade,rows,cols,balcony=false){
+  let dh=(536-y)/rows;
+  rect(c,x+8,y-22,w*.33,25,col);rect(c,x+w*.31,y-22,w*.13,25,shade);
+  rect(c,x,y,w,536-y,col);rect(c,x+w*.76,y,w*.24,536-y,shade);
+  for(let j=0;j<rows;j++){
+   let v=y+j*dh; if(balcony){rect(c,x,v,w*.76,dh*.6,shade);rect(c,x-4,v-4,w*.76+7,6,'#f7e9d4')}
+   for(let k=0;k<cols;k++){let z=x+w*(.04+k*.71/cols);
+    rect(c,z,v+dh*.20,w*.53/cols,dh*.42,random()>.26?'#667f90':'#99afba');rect(c,z,v+dh*.20,w*.53/cols,dh*.076,'#526c79');
+   }
+   rect(c,x+w*.83,v+dh*.2,w*.11,dh*.45,'#536d7d');
+  }
+  rect(c,x-3,y-4,w+6,5,'#f2edde');
+ }
+ tower(324,351,102,'#c7cdd1','#95a9b6',9,4);
+ tower(920,347,139,'#b2c7cd','#96b0bf',7,3);
+ tower(1035,212,179,'#eed8b9','#ad9c89',10,4,true);
+ tower(100,229,190,'#e8dfcf','#adbdc1',9,4,true);
+ tower(-60,141,188,'#91a8ba','#617e91',10,3);
+ tower(1179,308,171,'#eae7dd','#a4aeb8',6,4);
+ tower(290,440,186,'#e6e6df','#bbc2c5',3,5);
+ tower(781,431,154,'#f6eada','#adbdc1',4,4);
+ rect(c,0,530,1280,190,'#6b7b88');
+ poly(c,[0,535,490,535,120,720,0,720],'#b6bfc3');poly(c,[1280,535,803,535,1160,720,1280,720],'#c5cac9');
+ for(let i=-6;i<7;i++){
+  let x=630+i*65;
+  poly(c,[x,608,x+39,608,x+39+(i+.5)*22,665,x+i*22,665],'#e2e3db');
+ }
+ rect(c,126,693,1010,10,'#f2eee3');
+ for(let i=-1;i<2;i++)poly(c,[640+i*65,530,644+i*65,530,647+i*160,585,638+i*160,585],'#f1eddd');
+ for(const x of [22,231,361,925,1050,1249]){
+  const s=.55+Math.abs(x-640)/1200;rect(c,x-9*s,433,17*s,116,'#6b675e');
+  for(let i=0;i<20;i++){const y=419+(random()-.5)*89*s;
+   ellipse(c,x+(random()-.5)*117*s,y,(23+32*random())*s,i<8?'#4c7461':y>425?'#68896b':'#90a578');
+  }
+ }
+ for(const [x,w] of [[-10,360],[923,360]]){
+  for(let j=0;j<w;j+=67)rect(c,x+j,515,5,44,'#e2ded4');rect(c,x,525,w,7,'#e6e7dd');rect(c,x,544,w,4,'#c1ccd0');
+ }
+ for(let [x,y,z] of [[312,546,1.2],[943,540,1],[412,534,.68],[866,531,.59]]){
+  c.save();c.translate(x,y);c.scale(z,z);rect(c,-4,-293,8,311,'#6c7b84');rect(c,-22,-274,46,4,'#556876');
+  for(let i=0;i<3;i++){c.strokeStyle='#566674c0';c.lineWidth=1.6;c.beginPath();c.moveTo(-12,-275+i*6);c.quadraticCurveTo(-115,-255+i*14,-379,-384+i*29);c.stroke()}
+  c.restore();
+ }
+ for(let [x,y,k] of [[510,531,.68],[786,531,.61],[721,529,.37]]){
+  c.save();c.translate(x,y);c.scale(k,k);ellipse(c,0,29,72,'#46525c',9);rect(c,-51,10,20,21,'#303e47',4);rect(c,31,10,20,21,'#303e47',4);rect(c,-50,-44,100,64,'#e5e6df',14);rect(c,-54,-19,108,40,'#bbc6cd',8);rect(c,-41,-39,82,23,'#455c6b',4);rect(c,-16,-1,32,11,'#eeeae0');rect(c,-50,-11,18,10,'#b3453a');rect(c,32,-11,18,10,'#b3453a');c.restore();
+ }
+ rect(c,1030,7,23,582,'#526678',4);rect(c,1033,10,6,569,'#8b9eaa');rect(c,1024,557,35,36,'#465966',3);
+ rect(c,340,67,704,18,'#566c7b',6);rect(c,341,67,698,5,'#9aaeb8',3);line(c,903,84,1039,171,'#516573',9);
+ rect(c,1018,56,45,34,'#576e7c',5);rect(c,1020,60,41,6,'#93a4ae');
+ for(const x of [170,1098]){rect(c,x,463,7,126,'#e7e6de');rect(c,x-5,478,17,31,'#324b57',5)}
+ return a;
+}
+const city=background();
+function signalDrawing(c,x,y,lamp,dirs){
+ c.save();c.translate(x,y);
+ for(const p of [-99,99]){rect(c,p-9,74-y,18,y-104,'#536776');rect(c,p-4,74-y,5,y-104,'#94a6ac');rect(c,p-15,69-y,30,16,'#495d67',3)}
+ for(const v of [0,119]){rect(c,-183,v-57,366,119,'#3f535e',23);rect(c,-183,v-61,366,116,'#c4cfd3',21);rect(c,-178,v-56,356,106,'#324452',18)}
+ for(let row=0;row<2;row++)for(let i=0;i<3;i++){
+  c.save();c.translate((i-1)*116,row*119-3);
+  const d='LSR'[i],lit=row?dirs.includes(d):['green','yellow','red'][i]===lamp;
+  ellipse(c,0,2,49,'#627380');ellipse(c,0,-2,49,'#172735');ellipse(c,0,0,43,'#0b1923');ellipse(c,0,0,40,'#1a2c37');
+  if(!row&&lit){
+   const q=c.createRadialGradient(-11,-12,2,0,0,40);
+   let lights={red:['#ff7a69','#ff3435','#f62029'],yellow:['#ffe389','#ffbd17','#e69200'],green:['#75ffe2','#18e7b1','#04cc9b']}[lamp];
+   q.addColorStop(0,lights[0]);q.addColorStop(.6,lights[1]);q.addColorStop(1,lights[2]);c.shadowColor=lights[1]+'80';c.shadowBlur=13;ellipse(c,0,0,39,q);c.shadowBlur=0;
+  }
+  if(row&&lit){c.rotate([-Math.PI/2,0,Math.PI/2][i]);c.shadowColor='#05d4ae67';c.shadowBlur=7;poly(c,[-8,31,-8,1,-28,1,0,-32,28,1,8,1,8,31],'#34f5ba');c.shadowBlur=0}
+  for(let a=-34;a<=34;a+=5)for(let b=-34;b<=34;b+=5)if(a*a+b*b<1370)rect(c,a,b,2,2,'#b7d7e524');
+  c.restore();
+ }
+ c.restore();
+}
+function drawDemo(c,i){
+ c.drawImage(city,0,0);
+ let [,l,d]=demoCases[i];
+ if(l==='pair'){signalDrawing(c,399,197,'red','R');signalDrawing(c,869,197,'green','')}
+ else signalDrawing(c,640,197,l,d);
+}
+const $=id=>document.getElementById(id), display=$('scene'),pen=display.getContext('2d');
+const source=document.createElement('canvas'),sc=source.getContext('2d',{willReadFrequently:true}),tmp=document.createElement('canvas'),tc=tmp.getContext('2d',{willReadFrequently:true});
+const V=$('video'), secLen=3, fullLen=secLen*demoCases.length, st=new Stable();
+let kind='demo',t=0,total=fullLen,running=false,loaded=true,sourceURL='',file=null,version=0,epoch=0,rectUse=null,selection=0,drag=null,prevTick=0,lastSample=-Infinity,activeDemo=-1,model=null;
+let logs=[],trimmed=0,latest=unknown(''),latestMode='',toastT=0;
+function flash(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,4200)}
+function fmt(s,dec=true){const ms=Math.floor(Math.max(0,s||0)*10+1e-5),pad=n=>String(n).padStart(2,'0');return pad(Math.floor(ms/600))+':'+pad(Math.floor(ms/10)%60)+(dec?'.'+ms%10:'')}
+function frameSize(w,h){
+ const k=Math.min(1,2560/Math.max(w,h));source.width=display.width=Math.max(1,Math.round(w*k));source.height=display.height=Math.max(1,Math.round(h*k));
+}
+function demoRect(i){return i===7?{x:190/DW,y:100/DH,w:895/DW,h:309/DH}:{x:415/DW,y:102/DH,w:450/DW,h:307/DH}}
+function rectPx(r){return [r.x*source.width,r.y*source.height,r.w*source.width,r.h*source.height].map(Math.round)}
+function feedback(v,mode,remember=false){
+ latest=v;latestMode=mode;
+ $('lamp').className='lamp '+v.color;$('color').textContent=v.color==='none'?'不明':names[v.color]+'信号';
+ const hold=mode==='確認中'||mode==='範囲未指定'||mode==='読込中';
+ $('stability').textContent=mode;$('stability').className='tag'+(v.color==='none'?' warn':'');
+ for(const d of ['L','S','R']){$('dir'+d).classList.toggle('dirOn',v.dirs.includes(d));$('dir'+d).setAttribute('aria-label',arrows[d]+(v.dirs.includes(d)?'候補':'未確認'))}
+ $('arCount').textContent=v.unresolved?'方向不明':v.dirs.length?v.dirs.length+'方向':'未検出';
+ $('summary').textContent=v.color==='none'?(hold?mode:'判定できません'):v.unresolved?'矢印の判定は保留':(v.dirs.length?names[v.color]+' ＋ '+arrowText(v)+'の矢印':'矢印を検出できませんでした');
+ $('reason').textContent=v.reason||(v.dirs.length?'枠内の点灯候補です。対象の車線と矢印の向きを元映像で確認してください。':'矢印の未検出には見落としも含まれます。映像を見比べてください。');
+ for(const b of $('reviews').children)b.disabled=hold||!loaded;
+ if(remember&&!hold)logResult('');
+}
+function logResult(mark){
+ const v=latest,area=rectUse?[rectUse.x,rectUse.y,rectUse.w,rectUse.h].map(n=>n.toFixed(5)):[],method=model?'OpenLenda':'色・形';
+ const id=[keyOf(v),selection,method,latestMode].join('/'),prev=logs.at(-1);
+ if(!mark&&prev&&prev.id===id&&t>=prev.time)return;
+ const row={id,time:t,area,rect:rectUse?{...rectUse}:null,color:v.color,dirs:arrowText(v),why:v.reason,method,mode:latestMode,mark,selection};
+ if(mark&&prev&&prev.id===id&&Math.abs(prev.time-t)<.04)prev.mark=mark;
+ else logs.push(row);
+ if(logs.length>6000){logs.shift();trimmed++}
+ drawHistory();
+}
+function drawHistory(){
+ $('history').replaceChildren();const frag=document.createDocumentFragment();
+ for(const a of logs.slice(-80).reverse()){
+  let tr=document.createElement('tr');let cells=Array.from({length:5},()=>tr.insertCell());
+  cells[0].className='time';let b=document.createElement('button');b.textContent=fmt(a.time);b.onclick=()=>{if(!loaded)return;pause();if((model?'OpenLenda':'色・形')!==a.method)flash('現在の判定方法で同じ場面を開きます。');jump(a.time,a.rect);$('drop').scrollIntoView({block:'nearest'})};cells[0].append(b);
+  const dot=document.createElement('span');dot.className='spot';dot.style.setProperty('--col',tones[a.color]);cells[1].append(dot,document.createTextNode(names[a.color]));
+  cells[2].textContent=a.dirs;cells[3].textContent=a.method+' / '+a.mode;cells[4].textContent=a.mark||'—';frag.append(tr);
+ }
+ $('history').append(frag);$('count').textContent=logs.length+' 件';
+ $('historyHint').textContent=(logs.length>80?'表示は直近80件。CSVには保持中の全件を保存します。':'時刻を選ぶとその場面に戻ります。映像の切り替えで履歴が消えます。')+(trimmed?' 最初の'+trimmed+'件は上限を超えました。':'');
+ $('clear').disabled=$('csv').disabled=!logs.length;
+}
+function clearLog(){logs=[];trimmed=0;drawHistory()}
+function safeText(s){const str=String(s??'');return '"'+(/^[\s]*[=+\-@]/.test(str)?"'":"")+str.replaceAll('"','""')+'"'}
+function save(blob,name){
+ const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),60000);
+}
+function csv(){
+ const rows=[['入力種別','映像秒','判定方法','状態','丸灯','青矢印','補足','目視','範囲ID','左端比率','上端比率','幅比率','高さ比率']];
+ for(const a of logs)rows.push([kind,a.time.toFixed(3),a.method,a.mode,names[a.color],a.dirs,a.why,a.mark,a.selection,...a.area]);
+ save(new Blob(['\ufeff'+rows.map(row=>row.map(safeText).join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),'SignalReview_'+Date.now()+'.csv');
+}
+function timing(){
+ $('pos').textContent=fmt(t);$('duration').textContent=kind==='image'?'静止画':(total?' / '+fmt(total,false):'');
+ $('seek').max=total||1;$('seek').value=t;
+ $('playPause').innerHTML='<svg><use href="#'+(running?'pause':'play')+'"/></svg>';$('playPause').setAttribute('aria-label',running?'一時停止':'再生');
+ for(const s of ['next','prev','seek'])$(s).disabled=!loaded||kind==='image'||!total;
+ $('playPause').disabled=!loaded||kind==='image';$('snap').disabled=!loaded;$('reset').disabled=!rectUse||!loaded;
+ $('region').textContent=rectUse?'指定範囲':'範囲を指定';
+ $('mode').textContent=kind==='demo'?'合成映像':model?'OpenLenda結果':kind==='image'?'写真・簡易判定':'動画・簡易判定';
+ $('hint').textContent=rectUse?'ドラッグで範囲を変更':'ドラッグで信号機を一つ囲む';
+ $('import').disabled=!loaded||kind!=='video'||!file||model!==null;$('unload').hidden=!model;
+ $('modelLabel').textContent=model?'読み込み済み。結果を表示しています。':kind==='video'&&file?'同じ動画の解析JSONを選べます。':'先に動画を開いてください。';
+}
+function paint(sel=rectUse){
+ pen.drawImage(source,0,0);
+ if(!sel)return;
+ const [x,y,w,h]=rectPx(sel),s=Math.max(source.width,source.height)/1080,z=Math.min(w*.19,h*.20,23*s);
+ pen.save();pen.fillStyle='rgba(9,26,42,.13)';pen.beginPath();pen.rect(0,0,source.width,source.height);pen.rect(x,y,w,h);pen.fill('evenodd');
+ pen.strokeStyle='#fff9';pen.lineWidth=Math.max(1,s*1.3);pen.strokeRect(x,y,w,h);
+ pen.strokeStyle='#eafff8';pen.lineWidth=Math.max(1,s*3.5);pen.shadowColor='#223745';pen.shadowBlur=4*s;
+ for(const [xx,yy,dx,dy] of [[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){
+  pen.beginPath();pen.moveTo(xx+z*dx,yy);pen.lineTo(xx,yy);pen.lineTo(xx,yy+z*dy);pen.stroke();
+ }pen.restore();
+}
+function pixels(){
+ const [x,y,w,h]=rectPx(rectUse);if(w<14||h<14)return unknown('範囲が小さすぎます。');
+ let f=Math.min(1,1152/Math.max(w,h));
+ const W=Math.round(f*w),H=Math.round(f*h);
+ if(tmp.width!==W||tmp.height!==H){tmp.width=W;tmp.height=H}
+ tc.clearRect(0,0,W,H);tc.drawImage(source,x,y,w,h,0,0,W,H);
+ return analyzePixels(tc.getImageData(0,0,W,H));
+}
+function processFrame(still=true,remember=true){
+ if(!loaded||drag)return;
+ let index=clamp(Math.floor((t+.0001)/secLen),0,demoCases.length-1);
+ if(kind==='demo'){
+  if(index!==activeDemo){
+   activeDemo=index;rectUse=demoRect(index);selection++;st.clear();drawDemo(sc,index);
+   [...$('tabs').children].forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',i===index?'true':'false')});
+  }
+ }else if(kind==='video'){
+  if(V.readyState<2||V.seeking){st.clear();feedback(unknown('現在のフレームを読み込んでいます。'),'読込中');return}
+  sc.drawImage(V,0,0,source.width,source.height)
+ }
+ paint();timing();
+ if(!rectUse){feedback(unknown('丸い灯火と矢印をまとめて、信号機を一つだけ囲んでください。'),'範囲未指定');return}
+ let input=model?readPrediction():{value:pixels(),time:t};
+ let v=still?input.value:st.push(input.value,input.time*1000);
+ let status=still?'1コマ':v.reason.startsWith('確認中')?'確認中':v.color==='none'?'保留':'3回一致';
+ feedback(v,status,remember);
+}
+function pause(recheck=false){
+ running=false;epoch++;if(!V.paused)V.pause();st.clear();timing();if(recheck&&loaded)processFrame(true,false);
+}
+function scheduleFrame(token){
+ if(kind==='video' && typeof V.requestVideoFrameCallback==='function'){
+  V.requestVideoFrameCallback((now,meta)=>animate(now,token,meta.mediaTime));
+ }else requestAnimationFrame(now=>animate(now,token));
+}
+function animate(now,token,mediaTime){
+ if(!running||token!==epoch)return;
+ if(kind==='demo'){t=Math.min(fullLen,t+Math.min((now-prevTick)/1000,.25));prevTick=now}
+ else t=Number.isFinite(mediaTime)?mediaTime:V.currentTime;
+ if(now-lastSample>=95){
+   lastSample=now;processFrame(false);
+ }
+ if(kind==='demo'&&t>=fullLen){pause(true);return}
+ scheduleFrame(token);
+}
+async function play(){
+ if(!loaded||kind==='image'||running)return;
+ if(kind==='demo'&&t>=fullLen)t=0;
+ st.clear();running=true;const token=++epoch;
+ feedback(unknown('現在のフレームを読み込んでいます。'),'読込中');timing();
+ try{if(kind==='video')await V.play()}catch(e){if(token===epoch){pause();flash('動画を再生できません。形式を確認してください。')}return}
+ if(token!==epoch)return;
+ lastSample=-Infinity;prevTick=performance.now();scheduleFrame(token);
+}
+function jump(s,sel){
+ if(!loaded)return;
+ pause();st.clear();t=clamp(s,0,total||0);
+ if(kind==='demo'){
+  let target=Math.min(demoCases.length-1,Math.floor(t/secLen));
+  if(activeDemo!==target||sel===undefined){activeDemo=-1;processFrame(true,false)}
+ }
+ if(sel!==undefined){rectUse=sel?{...sel}:null;selection++}
+ if(kind==='video'&&Math.abs(V.currentTime-t)>.0005){
+  feedback(unknown('映像の指定時刻へ移動中です。'),'読込中');V.currentTime=t;timing();return;
+ }
+ processFrame();
+}
+function release(){
+ pause();loaded=false;drag=null;rectUse=null;selection=0;model=null;activeDemo=-1;
+ t=0;total=0;version++;V.onerror=V.onloadeddata=V.onseeked=V.onended=V.ondurationchange=V.onwaiting=null;
+ V.removeAttribute('src');V.load();if(sourceURL)URL.revokeObjectURL(sourceURL);sourceURL='';file=null;clearLog();$('strip').hidden=true;$('showDemo').hidden=false;
+ feedback(unknown('読み込み中です。'),'読込中');timing();
+}
+function sample(){
+ release();kind='demo';loaded=true;total=fullLen;frameSize(DW,DH);
+ $('srcKind').textContent='合成サンプル';$('srcName').textContent='交差点の信号を確認';$('overlay').hidden=true;$('strip').hidden=false;$('showDemo').hidden=true;processFrame();
+}
+function beforeSwitch(){pause();return !logs.some(a=>a.mark)||confirm('目視を記録した履歴が消えます。映像を切り替えますか？')}
+function openMedia(f,fromCam=false){
+ if(!f||!fromCam&&!beforeSwitch())return;
+ release();file=f;kind=f.type.startsWith('image/')||/\.(jpe?g|png|webp)$/i.test(f.name)?'image':'video';
+ const tag=version;sourceURL=URL.createObjectURL(f);
+ $('srcKind').textContent=kind==='image'?'画像':fromCam?'試し撮り':'録画映像';$('srcName').textContent=f.name;$('overlay').hidden=false;$('overText').textContent='読み込み中…';timing();
+ function fail(){if(tag!==version)return;pause();loaded=false;$('overlay').hidden=false;$('overText').textContent='読み込めませんでした。H.264形式のMP4や、JPEG・PNG画像で試してください。';feedback(unknown('ファイルを確認してください。'),'読込中');timing()}
+ if(kind==='image'){
+  let im=new Image();im.onload=()=>{if(tag!==version)return;frameSize(im.naturalWidth,im.naturalHeight);sc.drawImage(im,0,0,source.width,source.height);loaded=true;$('overlay').hidden=true;processFrame()};im.onerror=fail;im.src=sourceURL;
+ }else{
+  V.onloadeddata=()=>{if(tag!==version)return;frameSize(V.videoWidth,V.videoHeight);total=Number.isFinite(V.duration)?V.duration:f.shortDuration||0;loaded=true;$('overlay').hidden=true;processFrame()};
+  V.ondurationchange=()=>{if(tag===version&&Number.isFinite(V.duration)){total=V.duration;timing()}};
+  V.onseeked=()=>{if(tag===version){st.clear();t=V.currentTime;processFrame(!running)}};
+  V.onended=()=>{t=V.currentTime;if(!total)total=t;pause(true)};
+  V.onwaiting=()=>{if(running){st.clear();feedback(unknown('映像の続きを読み込み中です。'),'読込中')}};
+  V.onerror=fail;V.src=sourceURL;V.load();
+ }
+}
+function point(e){const z=display.getBoundingClientRect();return {x:clamp((e.clientX-z.left)/z.width,0,1),y:clamp((e.clientY-z.top)/z.height,0,1)}}
+function extent(a,b){return {x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)}}
+display.onpointerdown=e=>{if(!loaded||drag||e.button!==0||kind==='video'&&V.seeking)return;e.preventDefault();pause();drag={...point(e),id:e.pointerId};display.setPointerCapture(e.pointerId);feedback(unknown('対象範囲を選んでいます。'),'範囲未指定')};
+display.onpointermove=e=>{if(drag&&drag.id===e.pointerId)paint(extent(drag,point(e)))};
+display.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ let r=extent(drag,point(e));drag=null;
+ if(r.w*source.width<14||r.h*source.height<14){flash('信号機全体をドラッグで囲んでください。');processFrame(true,false);return}
+ selection++;rectUse=r;processFrame();
+};
+display.onpointercancel=()=>{drag=null;processFrame(true,false)};
+$('reset').onclick=()=>{pause();rectUse=null;selection++;processFrame()};
+$('help').onclick=()=>{pause(true);$('how').showModal()};
+$('closeHelp').onclick=()=>$('how').close();
+$('open').onclick=()=>{pause(true);$('input').click()};
+$('input').onchange=e=>{openMedia(e.target.files[0]);e.target.value=''};
+$('showDemo').onclick=$('backDemo').onclick=()=>{if(beforeSwitch())sample()};
+$('playPause').onclick=()=>running?pause(true):play();$('seek').oninput=e=>jump(+e.target.value,kind==='demo'?undefined:rectUse);
+$('prev').onclick=()=>jump(t-.2);$('next').onclick=()=>jump(t+.2);
+$('snap').onclick=()=>{pause(true);display.toBlob(b=>{if(b)save(b,'SignalReview_'+Math.round(t*1000)+'ms.png')},'image/png')};
+$('clear').onclick=()=>{pause();if(confirm('この映像の判定履歴を消しますか？'))clearLog()};
+$('csv').onclick=()=>{pause();csv()};
+for(const b of $('reviews').children)b.onclick=()=>{pause();logResult(b.textContent);flash('目視結果「'+b.textContent+'」を記録しました。')};
+for(const [i,[txt,c]] of demoCases.entries()){
+ let b=document.createElement('button'),a=document.createElement('span');a.className='spot';a.style.setProperty('--col',tones[c]||'#8294a2');b.append(a,document.createTextNode(txt));b.onclick=()=>jump(i*secLen);$('tabs').append(b);
+}
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drop')};drop.ondragleave=()=>drop.classList.remove('drop');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drop');openMedia(e.dataTransfer.files[0])};
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>e.preventDefault();
+function noDrift(){if(document.hidden&&running)pause(true)}
+document.addEventListener('visibilitychange',noDrift);
+// Local camera test. No recognition or saving until the user explicitly stops the clip.
+let cam=null,rec=null,camRun=0,camTimer,camStart,keepURL='';
+function releaseCamera(){clearInterval(camTimer);if(cam)cam.getTracks().forEach(track=>track.stop());cam=null;$('preview').srcObject=null;$('preview').hidden=true}
+function stopCamera(){if(rec&&rec.state!=='inactive')rec.stop();releaseCamera();$('camAction').disabled=true}
+function camClose(){
+ camRun++;if(rec&&rec.state!=='inactive'){rec.stop()}rec=null;releaseCamera();$('camBox').close()
+}
+$('record').onclick=()=>{
+ if(!beforeSwitch())return;
+ const yes=!!navigator.mediaDevices?.getUserMedia&&typeof MediaRecorder!=='undefined';camRun++;$('camAction').disabled=!yes;$('camAction').textContent='カメラを準備';$('camAction').classList.remove('danger');$('camExit').disabled=false;
+ $('cameraStatus').textContent=yes?'録画は「録画開始」を押すまで始まりません。':'この環境では録画できません。端末のカメラで撮影した動画を「映像を開く」で選んでください。';
+ $('camBox').showModal();
+};
+$('camExit').onclick=camClose;
+$('camBox').oncancel=e=>{e.preventDefault();if(rec)stopCamera();else camClose()};
+$('camAction').onclick=async()=>{
+ const id=camRun;
+ if(rec){stopCamera();return}
+ if(!cam){
+  $('camAction').disabled=true;$('cameraStatus').textContent='カメラの利用許可を確認しています。';
+  try{
+   let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+   if(camRun!==id){stream.getTracks().forEach(a=>a.stop());return}
+   cam=stream;$('preview').srcObject=stream;$('preview').hidden=false;$('camAction').disabled=false;$('camAction').textContent='録画開始';$('cameraStatus').textContent='プレビュー中。撮影対象と周囲を確認してください。'
+  }catch(e){if(camRun===id){$('cameraStatus').textContent='カメラが使えません。端末のカメラで撮影後、動画ファイルを開いてください。';$('camAction').disabled=false}}
+  return;
+ }
+ let chunks=[];
+ try{
+  let type=['video/webm;codecs=vp8','video/mp4','video/webm'].find(v=>MediaRecorder.isTypeSupported(v));
+  let r=new MediaRecorder(cam,type?{mimeType:type}:{});rec=r;
+  r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  r.onstop=()=>{
+   if(id!==camRun)return;
+   const dur=(performance.now()-camStart)/1000;
+   const ext=r.mimeType.includes('mp4')?'mp4':'webm',f=new File(chunks,'SignalReview_'+Date.now()+'.'+ext,{type:r.mimeType||'video/'+ext});
+   rec=null;camClose();if(!f.size){flash('録画データがありません。撮影時間を長くしてください。');return}
+   f.shortDuration=dur;if(keepURL)URL.revokeObjectURL(keepURL);keepURL=URL.createObjectURL(f);$('saveMovie').href=keepURL;$('saveMovie').download=f.name;$('recordFile').hidden=false;openMedia(f,true);
+  };
+  r.onerror=()=>{camClose();flash('録画エラーです。機器の空き容量やカメラを確認してください。')};
+  r.start(500);camStart=performance.now();$('camAction').textContent='録画停止';$('camAction').classList.add('danger');$('camExit').disabled=true;
+  const update=()=>{let s=(performance.now()-camStart)/1000;$('cameraStatus').textContent='録画中　'+fmt(s,false)+' / 01:00';if(s>=60)stopCamera()};camTimer=setInterval(update,250);update();
+ }catch(e){camClose();flash('この環境では録画できません。端末で撮った動画を開いてください。')}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&$('camBox').open){if(rec)stopCamera();else camClose()}});
+window.addEventListener('pagehide',()=>{pause();camClose()});
+// Optional local OpenLenda analysis. Reject mismatched footage and unrecognized results.
+async function fingerprint(f){
+ const block=65536,body=new Blob([f.slice(0,block),f.slice(Math.max(0,f.size-block))]);
+ let digest=await crypto.subtle.digest('SHA-256',await body.arrayBuffer());
+ return Array.from(new Uint8Array(digest)).map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+async function validateModel(x,f,w,h){
+ if(x?.schema!=='signal-review/1'||x.size!==f.size||!Array.isArray(x.frames)||x.width!==w||x.height!==h||x.sample!==await fingerprint(f))throw Error('動画が一致しません。解析に使った動画とJSONの組を確認してください。');
+ let last=-1;
+ const order=['red','green','yellow','empty','straight','left','right','other'];
+ if(!Array.isArray(x.labels)||x.labels.length!==8||x.labels.some((v,i)=>v!==order[i]))throw Error('解析ラベルの順番が一致しません。');
+ if(!x.frames.length)throw Error('解析データにフレームがありません。');
+ for(const row of x.frames){
+  if(!Array.isArray(row)||row.length!==2||!Number.isFinite(row[0])||row[0]<=last||row[0]<0||!Array.isArray(row[1])||row[1].length>192)throw Error('解析時刻または検出件数が不正です。');
+  last=row[0];
+  for(const o of row[1]){
+   if(!Array.isArray(o)||o.length!==6||o.some(z=>!Number.isFinite(z))||o.slice(0,5).some(z=>z<0||z>1)||o[2]<=o[0]||o[3]<=o[1]||!Number.isInteger(o[5])||o[5]<0||o[5]>7)throw Error('解析結果に不正なラベルまたは座標があります。');
+  }
+ }
+ return x
+}
+function compareBoxes(a,b){
+ let iw=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])),ih=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ return iw*ih/((a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-iw*ih);
+}
+function modelValue(objs,area){
+ const boxes=objs.filter(([x,y,r,b])=>(x+r)/2>=area.x&&(x+r)/2<=area.x+area.w&&(y+b)/2>=area.y&&(y+b)/2<=area.y+area.h);
+ const lamps=boxes.filter(b=>b[5]<3);
+ if(!boxes.length)return unknown('枠の中にモデルの検出候補がありません。');
+ if(lamps.length!==1||boxes.some(b=>b[5]===3||b[5]===7))return unknown('丸い信号が一つに定まりません。矢印のみの結果も保留します。');
+ const base=lamps[0],dirs=[];
+ if(base[0]<area.x||base[1]<area.y||base[2]>area.x+area.w||base[3]>area.y+area.h)return unknown('検出枠が指定範囲を越えています。');
+ for(const z of boxes.filter(c=>c[5]>=4)){
+  let d=({4:'S',5:'L',6:'R'})[z[5]];
+  if(!d||dirs.includes(d)||compareBoxes(z,base)<.70||z[0]<area.x||z[1]<area.y||z[2]>area.x+area.w||z[3]>area.y+area.h)return unknown('同じ灯器の矢印かどうか判定できません。');
+  dirs.push(d);
+ }
+ if(dirs.length&&base[5]===1)return unknown('青い丸と矢印が同時に検出されました。');
+ return info(['red','green','yellow'][base[5]],dirs,'解析ファイル内の候補です。対象の車線・時刻・方向を元映像で確認してください。')
+}
+function readPrediction(){
+ let u=Math.round(t*1000),a=model.frames,lo=0,hi=a.length;
+ while(lo<hi){let m=(lo+hi)>>1;if(a[m][0]<=u)lo=m+1;else hi=m}
+ const f=a[lo-1];
+ if(!f||u-f[0]>220)return {time:t,value:unknown('この時刻に対応する解析結果がありません。')};
+ return {time:f[0]/1000,value:modelValue(f[1],rectUse)}
+}
+$('import').onclick=()=>{pause(true);$('json').click()};
+$('json').onchange=async e=>{
+ const f=e.target.files[0],n=version;e.target.value='';if(!f||kind!=='video')return;
+ try{
+  if(f.size>32*1024*1024)throw Error('JSONが32MBを超えました。動画を短く分けて解析してください。');
+  const x=await validateModel(JSON.parse(await f.text()),file,V.videoWidth,V.videoHeight);if(version!==n)return;
+  pause();model=x;processFrame();flash('OpenLendaの解析結果に切り替えました。');
+ }catch(error){flash(error.message?.startsWith('解析')||/^(動画|JSON)/.test(error.message)?error.message:'正しい解析JSONを選択してください。')}
+};
+$('unload').onclick=()=>{pause();model=null;processFrame()};
+sample();
+
+</script></body></html>
