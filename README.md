@@ -1,6 +1,24 @@
-# Signal Review ｜ 信号レビュー v0.3.1
+# Signal Review ｜ 信号レビュー v0.3.2
 
-[手前と奥の取り違えを試す](https://suzukings.github.io/signal-review/#lane) · [矢印の写り欠けを試す](https://suzukings.github.io/signal-review/#compare) · [視界の8条件](https://suzukings.github.io/signal-review/#glass) · [ソースコード](index.html) · [MIT License](LICENSE)
+[日本語でデモを開く](https://suzukings.github.io/signal-review/?lang=ja#lane) · [Open the demo in English](https://suzukings.github.io/signal-review/?lang=en#lane) · [Source](index.html) · [MIT License](LICENSE)
+
+画面上部の **日本語 / English** で言語を変更できます。再生位置、読み込んだ映像、判定履歴はそのままです。説明、操作、判定表示とCSVの言語が切り替わります。URLで言語を指定すると、その指定を優先します。ボタンで選んだ言語は、ブラウザが許可していれば次回のため端末に保存します。
+
+### English
+
+**For reviewing recordings and indoor tests only. Do not use while driving.** Signal Review is a single-camera experiment. It cannot identify the signal for your lane or tell you when to move. Its accuracy on real roads is unknown.
+
+1. Choose **Near signal becomes hidden**. The nearer signal is red with green left and straight arrows. A vehicle obscures it. The right arrow belongs to the more distant signal.
+2. Compare the two readings at 3.20 seconds, then try **Near signal hidden from the start**. Without a prior view of both lights, the detector still selects the wrong one.
+3. Select **Run all 3 tests** and save the 270-frame CSV. In the scored two-second window, the number of frames showing the wrong arrow fell from 30 to zero when the nearer signal disappeared partway through. All 30 readings became **Unknown**. When the nearer light was hidden from the start, all 30 still showed the wrong arrow.
+
+[Compare glare, dropouts and actual switch-off](https://suzukings.github.io/signal-review/?lang=en#compare) · [Try eight visibility conditions](https://suzukings.github.io/signal-review/?lang=en#glass)
+
+Processing runs in your browser. Select **日本語 / English** at any time without reloading the clip. Reports use the selected language. To share a specific version, use `?lang=ja` or `?lang=en`. The HTML file also runs offline. No external detection API or paid code is required.
+
+### 日本語
+
+[矢印の写り欠けを試す](https://suzukings.github.io/signal-review/?lang=ja#compare) · [視界の8条件](https://suzukings.github.io/signal-review/?lang=ja#glass)
 
 ドライブレコーダー1台の録画から「左矢印が点いたとき、直進はどう映っていたか」を振り返るための試作です。丸い灯火と、左折・直進・右折の表示を分けました。v0.3 からは、直進矢印が一時的に消えて見えても、左矢印が読み取れる間は表示を続けます。
 
@@ -8,7 +26,7 @@
 
 ## 手前が隠れたとき、奥の右矢印を表示するか
 
-[3場面の比較](https://suzukings.github.io/signal-review/#lane) で「途中で手前が隠れる」を選びます。3.20秒でいったん止まります。再生を続けると手前の信号が再び見えます。「最初から手前が隠れる」も試すと、直前の履歴で結果が変わることが分かります。
+[3場面の比較](https://suzukings.github.io/signal-review/?lang=ja#lane) で「途中で手前が隠れる」を選びます。3.20秒でいったん止まります。再生を続けると手前の信号が再び見えます。「最初から手前が隠れる」も試すと、直前の履歴で結果が変わることが分かります。
 
 手前の信号は赤＋左・直進矢印、奥は赤＋右矢印で固定しました。手前を確認したいという前提は採点のみに使います。検出器にはどちらの灯器が対象か伝えません。「3場面を自動計測」で6秒の合成映像を各90コマ処理し、270コマ分の検出数と両方式の3方向の表示をCSVに保存できます。
 
@@ -35,9 +53,9 @@ v0.3.1 の `HeadConflict` は、自動探索中に複数の灯器を検出した
 
 ## 単眼での計測例
 
-Chromium 143 での固定時刻の計測です。連続したコマは互いに関係しています。実車での検出率や処理速度を表す数値ではありません。
+Chromium 143 での固定時刻の計測です。v0.3.2 の日本語・英語と v0.3.1 で、3場面270コマと4場面360コマの判定結果が一致しました。連続したコマは互いに関係しています。実車での検出率や処理速度を表す数値ではありません。
 
-| 直進のテスト | v0.2 | v0.3.1 標準 | v0.3.1 追加保留 |
+| 直進のテスト | v0.2 | v0.3.2 標準 | v0.3.2 追加保留 |
 | --- | ---: | ---: | ---: |
 | 0.90秒映らない間に赤と誤認 | 3 / 14コマ | 0 / 14コマ | 0 / 14コマ |
 | 1.60秒映らない間に赤と誤認 | 13 / 24コマ | 6 / 24コマ | 0 / 24コマ |
@@ -50,7 +68,7 @@ Chromium 143 での固定時刻の計測です。連続したコマは互いに�
 
 3.00秒で赤と左矢印に直進矢印が加わります。下表は、その瞬間から直進を「青矢印」と初めて表示するまでの映像上の秒数と、全3方向が初めて合うまでの秒数です。標準設定で測定しました。
 
-| 合成映像 | v0.2 直進 | v0.3.1 直進 | v0.3.1 全3方向 |
+| 合成映像 | v0.2 直進 | v0.3.2 直進 | v0.3.2 全3方向 |
 | --- | ---: | ---: | ---: |
 | 通常 | 0.40 秒 | 0.13 秒 | 0.13 秒 |
 | 蒸気・結露 | 1.87 秒 | 1.47 秒 | 1.87 秒 |
